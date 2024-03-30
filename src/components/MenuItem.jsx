@@ -5,7 +5,7 @@ import { useRef } from "react";
 export default function MenuItem({link}) {
   const nav = useRef(); const subNav = useRef();
   let newLink = link;
-  if(newLink.includes(" ")) newLink = newLink.replace(" ", "-");
+  if(newLink.includes(" ")) newLink = newLink.replaceAll(" ", "-");
 
   function handleClick() {
     subNav.current.classList.toggle("active");
@@ -19,7 +19,7 @@ export default function MenuItem({link}) {
         className="flex w-full flex-col items-center h-full cursor-pointer mt-3">
       <div className="flex justify-between items-center text-[18px] min-[480px]:text-2xl w-full
       border-b-2 border-[#8C8C87]">
-        <a className="h-full" href={`/${newLink.toLowerCase()}`}>{link}</a>
+        <a className="h-full" href={`/productos/${newLink.toLowerCase()}`}>{link}</a>
         <NavIcon />
         <NavIconReverse />
       </div>
