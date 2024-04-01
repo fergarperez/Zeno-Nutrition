@@ -2,8 +2,8 @@ import ArrowRight from "@/assets/icons/ArrowRight";
 
 export default function Button({text, href}) {
   return (
-    <a href={href} className="w-full flex items-center justify-center rounded-3xl bg-[#D94A4A]
-    text-white mt-7 py-3 gap-4">
+    <a href={`/${href}`} className="w-full flex items-center justify-center rounded-3xl bg-black
+    bg-opacity-70 text-white mt-7 py-3 gap-4">
       <p className="font-bold text-[18px]">{text}</p>
       <ArrowRight />
     </a>

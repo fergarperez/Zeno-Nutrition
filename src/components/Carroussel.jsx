@@ -18,12 +18,12 @@ export default function Carroussel() {
 
     if(currentIndex !== -1 && currentIndex > 0) {
       setCarrousselItem(products[currentIndex - 1]);
-      carroussel.current.firstElementChild.nextElementSibling.disabled = false;
-      carroussel.current.firstElementChild.nextElementSibling.style.opacity = "1";
+      carroussel.current.firstElementChild.disabled = false;
+      carroussel.current.firstElementChild.style.opacity = "1";
       carroussel.current.lastElementChild.style.opacity = "1";
     } else {
-      carroussel.current.firstElementChild.nextElementSibling.disabled = true;
-      carroussel.current.firstElementChild.nextElementSibling.style.opacity = "0.6";
+      carroussel.current.firstElementChild.disabled = true;
+      carroussel.current.firstElementChild.style.opacity = "0.6";
     }
   }
 
@@ -36,7 +36,7 @@ export default function Carroussel() {
       setCarrousselItem(products[currentIndex + 1]);
       carroussel.current.lastElementChild.disabled = false;
       carroussel.current.lastElementChild.style.opacity = "1";
-      carroussel.current.firstElementChild.nextElementSibling.style.opacity = "1";
+      carroussel.current.firstElementChild.style.opacity = "1";
     } else {
       carroussel.current.lastElementChild.disabled = true;
       carroussel.current.lastElementChild.style.opacity = "0.6";
@@ -46,7 +46,6 @@ export default function Carroussel() {
   return (
     <section ref={carroussel}
     className="relative m-3">
-      <h1 className="font-bold text-3xl">Top Ventas</h1>
       <Image className="absolute z-10 top-[50%] translate-y-[-50%] "
       src={ArrowLeft} alt="Arrow Left Icon" onClick={handleLeftClick}/>
       <Image className="w-full h-[535px] -z-10 mt-5"

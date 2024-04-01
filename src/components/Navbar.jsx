@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <header className='shadow-lg'>
-      <nav className='flex justify-between items-center mx-4 mt-3'>
+      <nav className=' flex justify-between items-center mx-4'>
         <div className="flex justify-between items-center gap-5">
           <Image className='cursor-pointer' ref={menu} src={MenuIcon} alt='Desc' onClick={handleMenuClick}/>
           <a href="/" className={`${zeyada.className} text-3xl pt-3`}>Zeno Nutrition</a>
