@@ -13,9 +13,9 @@ export default function Producto({ id, title, price, category, image }) {
 
   return (
     <Link href={`/${id}`}
-    className="flex flex-col justify-center items-center w-full p-3">
+    className="flex flex-col justify-center items-center p-3 w-full">
       <Image
-      className="w-full h-[280px]"
+      className="bg-gray h-[280px]"
       src={image}
       width={300}
       height={300}
