@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Poppins } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import Providers from "./Providers";
 
 export const metadata = {
   title: "Zeno Nutrtion",
@@ -14,8 +15,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <body className={poppins.className + "max-w-max"}>
-        <Navbar />
-        {children}
+        <Providers>
+          <Navbar />
+          {children}
+        </Providers>
       </body>
     </html>
   );
