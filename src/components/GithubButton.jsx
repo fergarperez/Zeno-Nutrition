@@ -1,21 +1,22 @@
 "use client"
-import { useSession, signIn, signOut } from "next-auth/react"
+import { signIn } from "next-auth/react"
+import Image from 'next/image';
+import GithubIcon from "@/assets/icons/github-icon.svg"
 
 
 export default function GithubButton() {
-  const { data: session } = useSession();
-  if (session) {
-    return (
-      <>
-        <p>Signed in as {session.user.email}</p>
-        <button onClick={() => signOut()}>Sign out</button>
-      </>
-    )
+
+  function handleClick() {
+    signIn("github");
   }
+
   return (
-    <>
-      <p>No signed</p>
-      <button onClick={() => signIn()}>Sign in</button>
-    </>
+    <button onClick={handleClick}
+    className="border-[1px] border-black w-full rounded-3xl py-3">
+      <div className="flex justify-center items-center w-full gap-3">
+        <Image src={GithubIcon} alt="Github Icon"/>
+        <p className="font-medium">Sign in with Github</p>
+      </div>
+    </button>
   )
 }

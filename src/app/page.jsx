@@ -1,3 +1,4 @@
+"use client"
 import Carroussel from "@/components/Carroussel";
 import Producto from "@/components/Product";
 import { getProducts } from "@/data/data";

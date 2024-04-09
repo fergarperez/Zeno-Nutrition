@@ -1,7 +1,14 @@
+"use client"
+import CredentialsForm from "@/components/CredentialsForm"
 import GithubButton from "@/components/GithubButton"
 
 export default function Login() {
+
   return (
-    <GithubButton />
+    <div className="flex flex-col justify-center items-center p-2 mx-6   mt-12 gap-6 border-indigo-600">
+      <CredentialsForm />
+      <hr className="bg-[#8C8C87] border-[1px] w-full"/>
+      <GithubButton />
+    </div>
   )
 }
