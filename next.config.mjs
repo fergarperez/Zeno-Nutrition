@@ -7,6 +7,11 @@ const nextConfig = {
         hostname: "fakestoreapi.com",
         port: "",
         pathname: "/img/**"
+      },
+      {
+        protocol: "https",
+        hostname: "avatars.githubusercontent.com",
+        port: "",
       }
     ]
   }
