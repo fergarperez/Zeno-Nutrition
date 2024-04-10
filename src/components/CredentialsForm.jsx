@@ -1,7 +1,6 @@
 "use client"
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { checkLogin } from "@/data/data";
 
 export default function CredentialsForm() {
   const router = useRouter();
@@ -11,10 +10,6 @@ export default function CredentialsForm() {
   async function handleSumbit(e) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-
-    const res = await checkLogin();
-    console.log(res)
-
 
     const signInResponse = await signIn("credentials", {
       email: data.get("name"),
