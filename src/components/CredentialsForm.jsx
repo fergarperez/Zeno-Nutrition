@@ -1,6 +1,7 @@
 "use client"
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { checkLogin } from "@/data/data";
 
 export default function CredentialsForm() {
   const router = useRouter();
@@ -11,8 +12,12 @@ export default function CredentialsForm() {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
 
+    const res = await checkLogin();
+    console.log(res)
+
+
     const signInResponse = await signIn("credentials", {
-      email: data.get("email"),
+      email: data.get("name"),
       password: data.get("password"),
       redirect: false,
     });
@@ -29,8 +34,8 @@ export default function CredentialsForm() {
     <div className="w-full flex flex-col justify-center items-center gap-6">
       <form onSubmit={handleSumbit}
       className="flex flex-col justify-center items-center w-full gap-6">
-        <input type="email" name="email" 
-        placeholder="Email"
+        <input type="name" name="name" 
+        placeholder="Usuario"
         required
         className="border-[#D9D9D9] border-2 p-3 w-full rounded-lg" />
         <input type="password" name="password" placeholder="Password"

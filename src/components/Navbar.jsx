@@ -18,11 +18,11 @@ export default function Navbar() {
   const {data: session} = useSession();
 
   function handleMenuClick() {
-    navbar.current.nextElementSibling.classList.toggle("active")
+    navbar.current.nextElementSibling.classList.toggle("active");
   }
 
   function handleUserClick() {
-    navbar.current.nextElementSibling.nextElementSibling.classList.toggle("active")
+    navbar.current.nextElementSibling.nextElementSibling.classList.toggle("active");
   }
 
   return (
@@ -42,7 +42,8 @@ export default function Navbar() {
                 onClick={handleUserClick}
                 alt='User Navbar Icon'/>
                 :
-                <Image className='cursor-pointer' src={session.user.image ? session.user.image : UserIcon}
+                <Image className='cursor-pointer' src={session.user.image ? 
+                  session.user.image : UserIcon}
                 width={24} height={24}
                 onClick={handleUserClick}
                 alt='User Navbar Icon' />

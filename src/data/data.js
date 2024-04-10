@@ -1,3 +1,5 @@
+import { sql } from "@vercel/postgres"
+
 export function getProducts() {
   return [
     {
@@ -61,4 +63,9 @@ export function getProducts() {
       }
     }
   ];
+}
+
+export async function getAllUsers() {
+    const res = await sql`SELECT * FROM usuarios`;
+    return res.rows;
 }

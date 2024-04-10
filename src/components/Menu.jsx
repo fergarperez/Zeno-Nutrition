@@ -1,16 +1,26 @@
 import Button from "./Button";
 import MenuItem from "./MenuItem";
-import { Zeyada } from 'next/font/google';
-
-const zeyada = Zeyada({subsets: ['latin'], weight: '400'})
+import Image from "next/image"
+import XIcon from "@/assets/icons/x.svg"
+import { useRef } from "react";
 
 export default function Menu() {
+  const menuRef = useRef();
+
+  function handleClick() {
+    if(menuRef.current.classList.value.includes("active")) {
+      menuRef.current.classList.remove("active")
+    }
+  }
 
   return (
-    <section className="fixed bg-white w-full z-20 top-0 left-0 animate-slideLeft hidden p-4 h-screen">
+    <section className="fixed bg-white w-full z-20 top-0 left-0 
+    animate-slideLeft hidden p-4 h-screen"
+    ref={menuRef}>
       <div className="flex justify-between items-center">
        <h2 className="text-3xl font-bold">MENU</h2>
-       <a href="/" className={`${zeyada.className} text-3xl pt-3`}>Zeno Nutrition</a>
+       <Image src={XIcon} width={24} height={24} alt="X Icon"
+       onClick={handleClick} className="cursor-pointer"/>
       </div>
       <section className="mt-5 flex flex-col gap-1">
         <MenuItem link="Nuevos Productos"/>

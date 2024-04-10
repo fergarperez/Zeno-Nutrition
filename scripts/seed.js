@@ -5,14 +5,15 @@ async function seedUsers(client) {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS usuarios (
       id SERIAL PRIMARY KEY,
-      id_pedido INT NOT NULL,
-      name VARCHAR(255) NOT NULL,
-      apellidos VARCHAR(255) NOT NULL,
-      dirección TEXT NOT NULL UNIQUE,
-      email TEXT NOT NULL UNIQUE,
+      id_pedido INT UNIQUE,
+      name VARCHAR(255) NOT NULL UNIQUE,
+      apellidos VARCHAR(255),
+      dirección TEXT,
+      email TEXT,
       password TEXT NOT NULL,
-      ciudad VARCHAR(255) NOT NULL,
-      pais VARCHAR(255) NOT NULL,
+      ciudad VARCHAR(255),
+      pais VARCHAR(255),
+      rol VARCHAR(30) NOT NULL,
       FOREIGN KEY (id_pedido) REFERENCES pedidos(id)
       );
     `;
