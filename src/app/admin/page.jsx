@@ -6,7 +6,7 @@ export default function AdminPage() {
   const {data: session} = useSession();
   const router = useRouter();
 
-  if(session && session.user.rol === "admin") {
+  if(session && session?.user?.rol === "admin") {
     return (
       <main>
         <nav>
