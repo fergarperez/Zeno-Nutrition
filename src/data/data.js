@@ -1,4 +1,27 @@
 import { sql } from "@vercel/postgres"
+import OrangeProducts from "@/assets/images/orange-products-banner.svg"
+import AncientNutritients from "@/assets/images/ancient-nutritients-banner.svg"
+import LuminProducts from "@/assets/images/lumin-products-banner.svg"
+
+export function getProductsBanner() {
+  return [
+    {
+      id: 1,
+      image: LuminProducts,
+      title: "Lumin Products Suplements Banner"
+    },
+    {
+      id: 2,
+      image: OrangeProducts,
+      title: "Orange Suplements Banner"
+    },
+    {
+      id: 3,
+      image: AncientNutritients,
+      title: "Ancient Nutritients Suplements Banner"
+    },
+  ]
+}
 
 export function getProducts() {
   return [

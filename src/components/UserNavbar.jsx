@@ -24,21 +24,31 @@ export default function UserNavbar() {
       </div>
       {
         !session ?
-        <section>
-          <h1 className="">No estas Loggeado</h1>
-          <a href="/login">Iniciar Sesión</a>
+        <section className="mt-6">
+          <h1 className="text-2xl">No estas Loggeado</h1>
+          <a href="/login" 
+          className="mt-3 block bg-blue-600 text-white font-bold text-2xl
+          p-3 rounded-full text-center">Iniciar Sesión</a>
         </section>
         :
-        <section className="flex flex-col">
-          <h2>Hola, {session.user.name} </h2>
-          <a href="/perfil">Configura tu perfil</a>
+        <section className="flex flex-col mt-6">
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl">Hola, {session.user.name} </h2>
+            <img src={session.user.image} alt="User Profile Image" 
+            className="rounded-full w-12"/>
+          </div>
+          <a href="/perfil" className="mt-3 block bg-blue-600 text-white font-bold text-2xl
+          p-3 rounded-full text-center">Configura tu perfil</a>
           {
             session.user.rol === "admin" ?
-            <a href="/admin">Ir al control del admin</a>
+            <a href="/perfil/admin" className="mt-3 block bg-blue-600 text-white font-bold text-2xl
+            p-3 rounded-full text-center">Ir al control del admin</a>
             :
             <a className="hidden"></a>
           }
-          <button onClick={() => {signOut()}}>Cerrar Sesion</button>
+          <button onClick={() => {signOut()}}
+          className="mt-3 block bg-blue-600 text-white font-bold text-2xl
+          p-3 rounded-full">Cerrar Sesion</button>
         </section>
       }
       

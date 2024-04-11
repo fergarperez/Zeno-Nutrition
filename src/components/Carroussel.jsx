@@ -3,11 +3,11 @@
 import Image from "next/image"
 import ArrowRight from "@/assets/icons/arrowRightIcon.svg";
 import ArrowLeft from "@/assets/icons/arrowLeftIcon.svg";
-import { getProducts } from "@/data/data";
+import { getProductsBanner } from "@/data/data";
 import { useRef, useState } from "react";
 
 export default function Carroussel() {
-  const products = getProducts();
+  const products = getProductsBanner();
   const [carrousselItem, setCarrousselItem] = useState(products[0]);
   const carroussel = useRef();
 
@@ -45,10 +45,10 @@ export default function Carroussel() {
 
   return (
     <section ref={carroussel}
-    className="relative m-3">
+    className="relative w-full">
       <Image className="absolute z-10 top-[50%] translate-y-[-50%] "
       src={ArrowLeft} alt="Arrow Left Icon" onClick={handleLeftClick}/>
-      <Image className="w-full h-[535px] -z-10 mt-5"
+      <Image className="w-full -z-10"
       src={carrousselItem.image} width={300} height={300} alt={carrousselItem.title}/>
       <Image className="absolute right-0 z-10 top-[50%] translate-y-[-50%]"
       src={ArrowRight} alt="Arrow Right Icon" onClick={handleRightClick}/>
