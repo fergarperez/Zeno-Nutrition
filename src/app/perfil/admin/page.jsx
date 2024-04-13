@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import AddIcon from "@/assets/icons/add-icon.svg"
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
+import { Suspense } from "react";
 
 export default function Dashboard() {
   const searchParams = useSearchParams();
@@ -34,31 +35,33 @@ export default function Dashboard() {
   }
 
   return (
-    <main>
-      <nav>
-        <ul className="flex justify-around items-center p-3
-        font-semibold text-base">
-          <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal
-          border-[#A4A4A4] border-2 drop-shadow-2xl"
-          onClick={handleClick}>Productos</li>
-          <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal"
-          onClick={handleClick}>Usuarios</li>
-          <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal"
-          onClick={handleClick}>Facturas</li>
-        </ul>
-      </nav>
-      <section className="mx-6 mt-8">
-        <div className="flex justify-between items-center">
-          <h1 className="text-2xl font-[500]">{filter}</h1>
-          <Link href={`/perfil/admin/${filter.toLowerCase()}/create`}>
-            <Image src={AddIcon} width={24} height={24} alt="Mathematic plus Icon"
-            className="bg-[#D9D9D9] rounded-md"/>
-          </Link>
-        </div>
-        <section>
+    <Suspense>
+      <main>
+        <nav>
+          <ul className="flex justify-around items-center p-3
+          font-semibold text-base">
+            <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal
+            border-[#A4A4A4] border-2 drop-shadow-2xl"
+            onClick={handleClick}>Productos</li>
+            <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal"
+            onClick={handleClick}>Usuarios</li>
+            <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal"
+            onClick={handleClick}>Facturas</li>
+          </ul>
+        </nav>
+        <section className="mx-6 mt-8">
+          <div className="flex justify-between items-center">
+            <h1 className="text-2xl font-[500]">{filter}</h1>
+            <Link href={`/perfil/admin/${filter.toLowerCase()}/create`}>
+              <Image src={AddIcon} width={24} height={24} alt="Mathematic plus Icon"
+              className="bg-[#D9D9D9] rounded-md"/>
+            </Link>
+          </div>
+          <section>
 
+          </section>
         </section>
-      </section>
-    </main>
+      </main>
+    </Suspense>
   )
 }
