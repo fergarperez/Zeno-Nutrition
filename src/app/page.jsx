@@ -1,6 +1,6 @@
 import Carroussel from "@/components/Carroussel";
 import Producto from "@/components/Product";
-import { getImage, getProducts } from "@/data/data";
+import { getProducts } from "@/data/data";
 import Link from "next/link"
 
 export default async function Home() {
@@ -28,7 +28,7 @@ export default async function Home() {
             image={prod.image} />
           })}
         </section>
-      </section>
+      </section>  
     </main>
   );
 }

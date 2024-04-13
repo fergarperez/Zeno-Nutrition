@@ -1,16 +1,21 @@
 "use client"
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import { insertProduct } from "@/data/actions";
+import { useDropzone } from "react-dropzone";
 
 export default function FormCreateProduct() {
   const [image, setImage] = useState(null);
+  const onDrop = useCallback(acceptedFiles => {
 
-  function handleImageChange(e) {
+  }, []);
+  const {getRootProps, getInputProps, isDragActive} = useDropzone({onDrop})
+
+  async function handleImageChange(e) {
     e.preventDefault();
     const file = e.target.files[0];
     const src = URL.createObjectURL(file);
-    setImage(src)
+    setImage(src);
   }
 
   return (
