@@ -5,7 +5,7 @@ import AddIcon from "@/assets/icons/add-icon.svg"
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { Suspense } from "react";
 
-export default function Dashboard() {
+function Dashboard() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
@@ -35,7 +35,6 @@ export default function Dashboard() {
   }
 
   return (
-    <Suspense>
       <main>
         <nav>
           <ul className="flex justify-around items-center p-3
@@ -62,6 +61,13 @@ export default function Dashboard() {
           </section>
         </section>
       </main>
+  )
+}
+
+export default function DashboardView() {
+  return (
+    <Suspense>
+      <Dashboard />
     </Suspense>
   )
 }
