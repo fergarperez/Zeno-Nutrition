@@ -40,11 +40,11 @@ export default function UserNavbar() {
           <a href="/perfil" className="mt-3 block bg-blue-600 text-white font-bold text-2xl
           p-3 rounded-full text-center">Configura tu perfil</a>
           {
-            session.user.rol === "admin" ?
+            session.user.rol === "admin" &&
             <a href="/perfil/admin" className="mt-3 block bg-blue-600 text-white font-bold text-2xl
-            p-3 rounded-full text-center">Ir al control del admin</a>
-            :
-            <a className="hidden"></a>
+            p-3 rounded-full text-center">
+              Ir al control del admin
+            </a>
           }
           <button onClick={() => {signOut()}}
           className="mt-3 block bg-blue-600 text-white font-bold text-2xl

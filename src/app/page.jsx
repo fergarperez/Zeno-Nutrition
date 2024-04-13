@@ -1,10 +1,9 @@
-"use client"
 import Carroussel from "@/components/Carroussel";
 import Producto from "@/components/Product";
-import { getProducts } from "@/data/data";
+import { getImage, getProducts } from "@/data/data";
 import Link from "next/link"
 
-export default function Home() {
+export default async function Home() {
   // Esto es para el ejemplo, cuando tengamos la base de datos
   // aqui cogeríamos los productos mas populares
   const mostPopularProducts = getProducts();

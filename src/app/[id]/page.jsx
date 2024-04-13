@@ -8,6 +8,7 @@ export default function Page({params}) {
   // TODO: 
   // Sería con el id hacer un fetch a la base de datos para recuperar el producto y mostrarlo aqui
   let producto = getProducts()[0];
+  producto.price = producto.price + "€";
 
   return (
     <main className="p-3 mt-5">
@@ -32,7 +33,10 @@ export default function Page({params}) {
           { /* <Image /> */}
         </div>
         {/* FIXME: Este boton era solo para el ejemplo, no puede ser así */} 
-        <Button text={"Add to cart"} className="mt-0 rounded-lg"/>
+        <button className="text-white py-3 bg-opacity-70 bg-black rounded-lg
+        w-full text-xl font-semibold">
+          Add to cart
+        </button>
       </div>
     </main>
   )

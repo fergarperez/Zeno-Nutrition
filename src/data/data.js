@@ -92,3 +92,8 @@ export async function getAllUsers() {
     const res = await sql`SELECT * FROM usuarios`;
     return res.rows;
 }
+
+export async function getImage() {
+  const res = await sql`SELECT * FROM fotos WHERE id = 3`;
+  return res.rows[0];
+}
