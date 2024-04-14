@@ -18,6 +18,22 @@ export default function FormCreateProduct() {
     setImage(src);
   }
 
+  function handleSaborChange(e) {
+    if(e.target.value) {
+      const div = document.createElement("div");
+      const p = document.createElement("p");
+      p.textContent = "Sabores"
+      const input = document.createElement("input");
+      input.type = "text";
+      input.name = "sabores";
+      input.className = "border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1";
+      input.onchange = handleSaborChange;
+      div.append(p);
+      div.append(input);
+      e.target.after(div)
+    }
+  }
+
   return (
     <main className="m-3">
       <form action={insertProduct}
@@ -43,6 +59,13 @@ export default function FormCreateProduct() {
             height={200} objectFit="contain" alt="Product Image Uploaded"
             className="m-3"/>
           }
+        </div>
+        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
+          <div>
+            <p>Sabor: </p>
+            <input type="text" name="sabores" onChange={handleSaborChange}
+            className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"/>
+          </div>
         </div>
         <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
           <p>Stock: </p>

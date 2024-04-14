@@ -1,13 +1,11 @@
-"use client"
-import Button from "@/components/Button";
-import { getProducts } from "@/data/data";
+import { getProductsExample } from "@/data/data";
 import Image from "next/image";
 
-export default function Page({params}) {
+export default async function Page({params}) {
   let id = params.id;
   // TODO: 
   // Sería con el id hacer un fetch a la base de datos para recuperar el producto y mostrarlo aqui
-  let producto = getProducts()[0];
+  const producto = await getProductsExample()[0];
   producto.price = producto.price + "€";
 
   return (

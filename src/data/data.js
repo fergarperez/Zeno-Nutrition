@@ -1,9 +1,18 @@
+"use server"
 import { sql } from "@vercel/postgres"
 import OrangeProducts from "@/assets/images/orange-products-banner.svg"
 import AncientNutritients from "@/assets/images/ancient-nutritients-banner.svg"
 import LuminProducts from "@/assets/images/lumin-products-banner.svg"
+import { v2 as cloudinary } from "cloudinary"
 
-export function getProductsBanner() {
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUDNAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+})
+
+
+export async function getProductsBanner() {
   return [
     {
       id: 1,
@@ -23,7 +32,7 @@ export function getProductsBanner() {
   ]
 }
 
-export function getProducts() {
+export async function getProductsExample() {
   return [
     {
       "id": 1,
@@ -93,7 +102,38 @@ export async function getAllUsers() {
     return res.rows;
 }
 
-export async function getImage() {
-  const res = await sql`SELECT * FROM fotos WHERE id = 3`;
+export async function getImage(prod) {
+  const res = await sql`SELECT * FROM fotos WHERE id = ${prod.id}`;
   return res.rows[0];
+}
+
+export async function getProducts() {
+  const res = await sql`SELECT * FROM productos`;
+  return res.rows;
+}
+
+export async function getCloudinaryImage(product) {
+
+  const res = await getImage(product);
+  const image = res;
+
+  const publicId = `zeno-nutrition/${image.src}`;
+
+  let imageCloud;
+
+  try {
+    const cloudinaryRes = await cloudinary.search
+      .expression(`public_id:${publicId} AND folder:zeno-nutrition`)
+      .execute();
+
+    imageCloud = cloudinaryRes.resources;
+
+  } catch (error) {
+    console.error('Error searching for image:', error);
+  }
+
+
+
+
+  return imageCloud;
 }

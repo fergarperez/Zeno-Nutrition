@@ -3,21 +3,20 @@
 import Image from "next/image"
 import ArrowRight from "@/assets/icons/arrowRightIcon.svg";
 import ArrowLeft from "@/assets/icons/arrowLeftIcon.svg";
-import { getProductsBanner } from "@/data/data";
 import { useRef, useState } from "react";
 
-export default function Carroussel() {
-  const products = getProductsBanner();
-  const [carrousselItem, setCarrousselItem] = useState(products[0]);
+export default function Carroussel({productosBanner}) {
+  
+  const [carrousselItem, setCarrousselItem] = useState(productosBanner[0]);
   const carroussel = useRef();
 
   function handleLeftClick() {
-    const currentIndex = products.indexOf(products.find(prod => {
+    const currentIndex = productosBanner.indexOf(productosBanner.find(prod => {
       return prod.id === carrousselItem.id
     }));
 
     if(currentIndex !== -1 && currentIndex > 0) {
-      setCarrousselItem(products[currentIndex - 1]);
+      setCarrousselItem(productosBanner[currentIndex - 1]);
       carroussel.current.firstElementChild.disabled = false;
       carroussel.current.firstElementChild.style.opacity = "1";
       carroussel.current.lastElementChild.style.opacity = "1";
@@ -28,12 +27,12 @@ export default function Carroussel() {
   }
 
   function handleRightClick() {
-    const currentIndex = products.indexOf(products.find(prod => {
+    const currentIndex = productosBanner.indexOf(productosBanner.find(prod => {
       return prod.id === carrousselItem.id
     }));
     
-    if(currentIndex !== -1 && currentIndex < products.length - 1) {
-      setCarrousselItem(products[currentIndex + 1]);
+    if(currentIndex !== -1 && currentIndex < productosBanner.length - 1) {
+      setCarrousselItem(productosBanner[currentIndex + 1]);
       carroussel.current.lastElementChild.disabled = false;
       carroussel.current.lastElementChild.style.opacity = "1";
       carroussel.current.firstElementChild.style.opacity = "1";

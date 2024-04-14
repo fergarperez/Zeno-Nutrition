@@ -1,4 +1,4 @@
-const {db} = require("@vercel/postgres")
+const { db } = require("@vercel/postgres")
 
 async function seedUsers(client) {
   try {
@@ -9,8 +9,8 @@ async function seedUsers(client) {
       name VARCHAR(255) NOT NULL UNIQUE,
       apellidos VARCHAR(255),
       dirección TEXT,
-      email TEXT,
-      password TEXT NOT NULL,
+      email TEXT UNIQUE,
+      password TEXT,
       ciudad VARCHAR(255),
       pais VARCHAR(255),
       rol VARCHAR(30) NOT NULL,
@@ -37,7 +37,8 @@ async function seedProducts(client) {
       categoria VARCHAR(255) NOT NULL,
       stock INT NOT NULL,
       descripcion TEXT NOT NULL,
-      precio VARCHAR(30) NOT NULL
+      precio VARCHAR(30) NOT NULL,
+      descuento VARCHAR(50)
       );
     `;
 
@@ -63,6 +64,27 @@ async function seedFotos(client) {
     `;
 
     console.log(`Created "fotos" table`);
+
+    return createTable;
+  } catch(error) {
+    console.error("Error seeding fotos:", error);
+    throw error;
+  }
+
+}
+
+async function seedFlavours(client) {
+  try {
+    const createTable = await client.sql`
+    CREATE TABLE IF NOT EXISTS sabores (
+      id SERIAL PRIMARY KEY,
+      id_producto INT NOT NULL,
+      sabor VARCHAR(50) NOT NULL,
+      FOREIGN KEY (id_producto) REFERENCES productos(id)
+      );
+    `;
+
+    console.log(`Created "sabores" table`);
 
     return createTable;
   } catch(error) {
@@ -123,6 +145,7 @@ async function main() {
   await seedPedidosProductos(client);
   await seedUsers(client);
   await seedFotos(client);
+  await seedFlavours(client);
 
   await client.end();
 }
