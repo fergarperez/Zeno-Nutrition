@@ -26,7 +26,7 @@
             const updatedProductos = await Promise.all(
               prod.map(async (prod) => {
                 const image = await getCloudinaryImage(prod);
-                return { ...prod, image };
+                return { ...prod, image, loading: false };
               })
             );
             setProductos(updatedProductos); // Update state with products containing Cloudinary images
@@ -90,6 +90,8 @@
                 productos.map(producto => {
                   return (
                     <ProductAdmin
+                    id={producto.id}
+                    filter={filter}
                     key={producto.id}
                     title={producto.nombre}
                     category={producto.categoria}

@@ -64,7 +64,8 @@ export default function FormCreateProduct() {
           <div>
             <p>Sabor: </p>
             <input type="text" name="sabores" onChange={handleSaborChange}
-            className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"/>
+            className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
+            disabled/>
           </div>
         </div>
         <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
@@ -79,7 +80,7 @@ export default function FormCreateProduct() {
         </div>
         <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
           <p>Precio: </p>
-          <input type="number" required name="precio" rows={6}
+          <input type="number" required name="precio"
           className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"/>
         </div>
         <input type="submit" value="Añadir Producto" 

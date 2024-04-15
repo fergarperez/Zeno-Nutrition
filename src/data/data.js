@@ -103,7 +103,12 @@ export async function getAllUsers() {
 }
 
 export async function getImage(prod) {
-  const res = await sql`SELECT * FROM fotos WHERE id = ${prod.id}`;
+  const res = await sql`SELECT * FROM fotos WHERE id_producto = ${prod.id}`;
+  return res.rows[0];
+}
+
+export async function getImageById(id) {
+  const res = await sql`SELECT * FROM fotos WHERE id_producto = ${id}`;
   return res.rows[0];
 }
 
@@ -132,8 +137,10 @@ export async function getCloudinaryImage(product) {
     console.error('Error searching for image:', error);
   }
 
-
-
-
   return imageCloud;
+}
+
+export async function getProductById(id) {
+  const res = await sql`SELECT * FROM productos WHERE id = ${id}`
+  return res.rows;
 }
