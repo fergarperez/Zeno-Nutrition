@@ -4,26 +4,18 @@ import { editarProducto } from "@/data/actions";
 import { useDropzone } from "react-dropzone";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useState, useEffect } from "react";
-import { getProductById, getCloudinaryImage, getImageById } from "@/data/data";
+import { getProductById} from "@/data/data";
 
 export default function EditarProducto() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id"); // Recuperamos el parametro del id de la URL
   const [producto, setProducto] = useState(null);
-  const [file, setFile] = useState(null);
 
   useEffect(() => {
     async function fetchProductAndCloudinaryImages() {
       try {
         const prod = await getProductById(id); // Conseguimos el producto con el ?id
-        setFile(await getImageById(id))
-        const updatedProductos = await Promise.all(
-          prod.map(async (prod) => {
-            const image = await getCloudinaryImage(prod);
-            return { ...prod, image };
-          })
-        );
-        setProducto(updatedProductos[0]); // Update state of producto containing Cloudinary images
+        setProducto(prod); 
       } catch (error) {
         console.error('Error fetching data and Cloudinary images:', error);
       }
@@ -32,7 +24,7 @@ export default function EditarProducto() {
     fetchProductAndCloudinaryImages();
   }, [id]);
 
-  const [image, setImage] = useState(producto && producto.image[0].secure_url);
+  const [image, setImage] = useState(producto && producto.imagen.src);
   const onDrop = useCallback(acceptedFiles => {
 
   }, []);
@@ -84,7 +76,7 @@ export default function EditarProducto() {
           <p>Imagen: </p>
           <input type="file" name="imagen" accept="image/*"
           className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
-          onChange={handleImageChange} defaultValue={producto && file.name}/>
+          onChange={handleImageChange} defaultValue={producto && producto.imagen.file_name}/>
           {
             image && 
             <Image src={image} width={200}

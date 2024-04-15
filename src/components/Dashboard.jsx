@@ -23,13 +23,7 @@
         if(filter === "Productos") {
           try {
             const prod = await getProducts();
-            const updatedProductos = await Promise.all(
-              prod.map(async (prod) => {
-                const image = await getCloudinaryImage(prod);
-                return { ...prod, image, loading: false };
-              })
-            );
-            setProductos(updatedProductos); // Update state with products containing Cloudinary images
+            setProductos(prod); // Update state with products containing Cloudinary images
           } catch (error) {
             console.error('Error fetching data and Cloudinary images:', error);
           }
@@ -38,6 +32,8 @@
 
       fetchDataAndCloudinaryImages();
     }, [filter]);
+
+    // Verificar que todos los productos tienen image, sino hacer un forced render
 
     // Render UI using productos
 

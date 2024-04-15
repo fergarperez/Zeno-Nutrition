@@ -5,7 +5,6 @@ async function seedUsers(client) {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS usuarios (
       id SERIAL PRIMARY KEY,
-      id_pedido INT UNIQUE,
       name VARCHAR(255) NOT NULL UNIQUE,
       apellidos VARCHAR(255),
       dirección TEXT,
@@ -13,8 +12,7 @@ async function seedUsers(client) {
       password TEXT,
       ciudad VARCHAR(255),
       pais VARCHAR(255),
-      rol VARCHAR(30) NOT NULL,
-      FOREIGN KEY (id_pedido) REFERENCES pedidos(id)
+      rol VARCHAR(30) NOT NULL
       );
     `;
 
@@ -59,7 +57,9 @@ async function seedFotos(client) {
       id SERIAL PRIMARY KEY,
       id_producto INT NOT NULL,
       src TEXT NOT NULL,
-      FOREIGN KEY (id_producto) REFERENCES productos(id)
+      public_id TEXT NOT NULL UNIQUE,
+      file_name VARCHAR(255) NOT NULL,
+      FOREIGN KEY (id_producto) REFERENCES productos(id) ON DELETE CASCADE
       );
     `;
 
@@ -80,7 +80,7 @@ async function seedFlavours(client) {
       id SERIAL PRIMARY KEY,
       id_producto INT NOT NULL,
       sabor VARCHAR(50) NOT NULL,
-      FOREIGN KEY (id_producto) REFERENCES productos(id)
+      FOREIGN KEY (id_producto) REFERENCES productos(id) ON DELETE CASCADE
       );
     `;
 
@@ -88,7 +88,7 @@ async function seedFlavours(client) {
 
     return createTable;
   } catch(error) {
-    console.error("Error seeding fotos:", error);
+    console.error("Error seeding sabores:", error);
     throw error;
   }
 
@@ -99,9 +99,11 @@ async function seedPedidos(client) {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS pedidos (
       id SERIAL PRIMARY KEY,
+      id_usuario INT NOT NULL,
       total VARCHAR(30) NOT NULL,
       fecha TIMESTAMP NOT NULL,
-      direccionEnvio TEXT NOT NULL
+      direccionEnvio TEXT NOT NULL,
+      FOREIGN KEY (id_usuario) REFERENCES usuarios(id) ON DELETE CASCADE
       );
     `;
 
@@ -141,9 +143,9 @@ async function main() {
   const client = await db.connect();
 
   await seedProducts(client);
+  await seedUsers(client);
   await seedPedidos(client);
   await seedPedidosProductos(client);
-  await seedUsers(client);
   await seedFotos(client);
   await seedFlavours(client);
 

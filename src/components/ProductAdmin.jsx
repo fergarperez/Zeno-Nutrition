@@ -5,9 +5,8 @@ import EditIcon from "@/assets/icons/edit-icon.svg"
 import DeleteIcon from "@/assets/icons/delete-icon.svg"
 
 export default function ProductAdmin({ id, filter, title, price, category, image }) {
-
-  const newImage = image[0];
-  const src = newImage.secure_url;
+  // FIXME: Si image es un array de varios, hacer un .find del que tenga el mismo title
+  const src = image.src;
   const newCategory = category.split("").map((char, index) => {
     if(index === 0) return char.toUpperCase();
     return char;
@@ -36,8 +35,8 @@ export default function ProductAdmin({ id, filter, title, price, category, image
             <Image src={EditIcon} alt="Edit product icon" width={24} height={24}
             className="bg-[#D9D9D9] rounded-md"/>
           </Link>
-          <Link href={`/perfil/admin/${filter.toLowerCase()}/borrar?id=${id}`}>
-            <Image src={DeleteIcon} alt="Delete product icon" width={24} height={24}
+          <Link href={`/perfil/admin/${filter.toLowerCase()}/borrar/${id}`}>
+            <Image src={DeleteIcon} alt="Edit product icon" width={24} height={24}
             className="bg-[#D9D9D9] rounded-md"/>
           </Link>
         </div>

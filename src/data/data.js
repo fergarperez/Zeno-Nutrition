@@ -4,6 +4,8 @@ import OrangeProducts from "@/assets/images/orange-products-banner.svg"
 import AncientNutritients from "@/assets/images/ancient-nutritients-banner.svg"
 import LuminProducts from "@/assets/images/lumin-products-banner.svg"
 import { v2 as cloudinary } from "cloudinary"
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUDNAME,
@@ -114,33 +116,34 @@ export async function getImageById(id) {
 
 export async function getProducts() {
   const res = await sql`SELECT * FROM productos`;
-  return res.rows;
-}
-
-export async function getCloudinaryImage(product) {
-
-  const res = await getImage(product);
-  const image = res;
-
-  const publicId = `zeno-nutrition/${image.src}`;
-
-  let imageCloud;
-
-  try {
-    const cloudinaryRes = await cloudinary.search
-      .expression(`public_id:${publicId} AND folder:zeno-nutrition`)
-      .execute();
-
-    imageCloud = cloudinaryRes.resources;
-
-  } catch (error) {
-    console.error('Error searching for image:', error);
-  }
-
-  return imageCloud;
+  const products = res.rows;
+  const newProductsPromises = products.map(async (prod) => {
+    const image = await getImageById(prod.id);
+    return {...prod, image}
+  })
+  const newProducts = await Promise.all(newProductsPromises);
+  return newProducts;
 }
 
 export async function getProductById(id) {
   const res = await sql`SELECT * FROM productos WHERE id = ${id}`
-  return res.rows;
+  const product = res.rows;
+  const newProduct = await Promise.all(product.map(async (prod) => {
+    const imagen = await getImageById(prod.id);
+    return {...prod, imagen};
+  }));
+  return newProduct[0];
+}
+
+export async function deleteProduct(id) {
+
+  const image = await getImageById(id)
+  
+  await sql`DELETE FROM productos WHERE id = ${id}`;
+
+  cloudinary.uploader.destroy(`${image.public_id}`)
+
+  revalidatePath("/");
+  revalidatePath("/perfil/admin")
+  redirect("/perfil/admin");
 }

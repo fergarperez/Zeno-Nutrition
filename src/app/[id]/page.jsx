@@ -3,6 +3,7 @@ import Image from "next/image";
 
 export default async function Page({params}) {
   let id = params.id;
+  console.log(id)
   // TODO: 
   // Sería con el id hacer un fetch a la base de datos para recuperar el producto y mostrarlo aqui
   const producto = await getProductsExample()[0];
