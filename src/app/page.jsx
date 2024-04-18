@@ -18,15 +18,11 @@ export default async function Home() {
       <Carroussel productosBanner={productosBanner}/>
       <section className="mt-5">
         <h2 className="text-2xl font-semibold p-3">Most Popular</h2>
-        <section className="flex overflow-x-auto w-full">
+        <section className="flex overflow-x-auto w-full snap-mandatory snap-x">
           {mostPopularProducts.map(prod => {
             return <Producto
             key={prod.id}
-            id={prod.id}
-            title={prod.title}
-            price={prod.price}
-            category={prod.category}
-            image={prod.image} />
+            product={prod} />
           })}
         </section>
       </section>  

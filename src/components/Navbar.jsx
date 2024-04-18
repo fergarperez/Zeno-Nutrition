@@ -4,16 +4,19 @@ import { Zeyada } from 'next/font/google';
 import MenuIcon from '@/assets/icons/menuIcon.svg'
 import SearchIcon from '@/assets/icons/SearchIcon';
 import UserIcon from '@/assets/icons/user-circle.svg';
-import CartIcon from '@/assets/icons/CartIcon';
+import CartIcon from '@/assets/icons/cart-icon.svg';
 import { useRef } from 'react';
 import Menu from './Menu';
 import UserNavbar from './UserNavbar';
 import { useSession } from 'next-auth/react';
+import Cart from './Cart';
+import { useCart } from '@/hooks/useCart';
 
 const zeyada = Zeyada({subsets: ['latin'], weight: '400'})
 
 export default function Navbar() {
   const navbar = useRef();
+  const { cart } = useCart();
 
   const {data: session} = useSession();
 
@@ -25,8 +28,13 @@ export default function Navbar() {
     navbar.current.nextElementSibling.nextElementSibling.classList.toggle("active");
   }
 
+  function handleCartClick() {
+    navbar.current.nextElementSibling.nextElementSibling
+    .nextElementSibling.classList.toggle("active");
+  }
+
   return (
-    <header className='shadow-lg'>
+    <header className='shadow-lg sticky top-0 z-50 bg-white'>
       <nav className=' flex justify-between items-center mx-4' ref={navbar}>
         <div className="flex justify-between items-center gap-5">
           <Image className='cursor-pointer' src={MenuIcon} alt='Menu Navbar Icon'
@@ -49,11 +57,18 @@ export default function Navbar() {
                 alt='User Navbar Icon' />
               }
           </li>
-          <li><CartIcon /></li>
+          <li className='relative'>
+            <Image src={CartIcon} alt='Cart Navbar Icon' width={24} height={24}
+            onClick={handleCartClick}
+            className='cursor-pointer'/>
+            <span className='absolute h-full z-10 -right-3 rounded-full w-full
+            bg-blue-500 text-white text-center'>{cart && cart.length}</span>
+          </li>
         </ul>
       </nav>
       <Menu />
       <UserNavbar />
+      <Cart />
     </header>
   )
 }

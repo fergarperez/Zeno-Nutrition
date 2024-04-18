@@ -1,6 +1,7 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Providers from "./Providers";
+import { CartProvider } from "@/components/CartContext";
 
 export const metadata = {
   title: "Zeno Nutrtion",
@@ -14,8 +15,10 @@ export default function RootLayout({ children }) {
     <html lang="es">
       <body className="w-full">
         <Providers>
-          <Navbar />
-          {children}
+          <CartProvider>
+            <Navbar />
+            {children}
+          </CartProvider>
         </Providers>
       </body>
     </html>
