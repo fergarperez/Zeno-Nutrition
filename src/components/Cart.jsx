@@ -16,8 +16,8 @@ export default function Cart() {
   }
 
   return (
-    <section className="fixed bg-white w-full z-20 top-0 left-0 
-    animate-slideRight hidden p-4 h-screen overflow-y-auto"
+    <section className="fixed bg-white w-full z-20 top-0 right-0 
+    animate-slideRight hidden p-4 h-screen overflow-y-auto sm:max-w-96"
     ref={cartRef}>
       <div className="flex justify-between items-center">
        <h2 className="text-3xl font-bold">CESTA</h2>
@@ -26,8 +26,8 @@ export default function Cart() {
       </div>
       <section className="mt-5 flex flex-col gap-1">
         <ul>
-        {cart && 
-        cart.length !== 0 ?
+        {
+        cart?.length !== 0 ?
         cart.map(producto => {
           return (
             <li key={producto.id}>

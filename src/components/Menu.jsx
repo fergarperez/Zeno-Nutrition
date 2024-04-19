@@ -15,7 +15,7 @@ export default function Menu() {
 
   return (
     <section className="fixed bg-white w-full z-20 top-0 left-0 
-    animate-slideLeft hidden p-4 h-screen"
+    animate-slideLeft hidden p-4 h-screen sm:max-w-96"
     ref={menuRef}>
       <div className="flex justify-between items-center">
        <h2 className="text-3xl font-bold">MENU</h2>

@@ -15,7 +15,7 @@ export default function UserNavbar() {
 
   return (
     <section className="fixed bg-white w-full z-20 top-0 right-0 
-    animate-slideRight hidden p-4 h-screen"
+    animate-slideRight hidden p-4 h-screen sm:max-w-96"
     ref={userNav}>
       <div className="flex justify-between items-center">
         <h2 className="text-3xl font-bold">Perfil</h2>
@@ -34,13 +34,13 @@ export default function UserNavbar() {
         <section className="flex flex-col mt-6">
           <div className="flex justify-between items-center">
             <h2 className="text-2xl">Hola, {session.user.name} </h2>
-            <img src={session.user.image} alt="User Profile Image" 
+            <img src={session?.user?.image } alt="User Profile Image" 
             className="rounded-full w-12"/>
           </div>
           <a href="/perfil" className="mt-3 block bg-blue-600 text-white font-bold text-2xl
           p-3 rounded-full text-center">Configura tu perfil</a>
           {
-            session.user.rol === "admin" &&
+            session.user.name === "admin" &&
             <a href="/perfil/admin" className="mt-3 block bg-blue-600 text-white font-bold text-2xl
             p-3 rounded-full text-center">
               Ir al control del admin

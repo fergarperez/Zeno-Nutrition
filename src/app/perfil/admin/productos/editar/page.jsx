@@ -3,7 +3,7 @@ import Image from "next/image";
 import { editarProducto } from "@/data/actions";
 import { useDropzone } from "react-dropzone";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useState, useEffect } from "react";
+import { useCallback, useState, useEffect, Suspense } from "react";
 import { getProductById} from "@/data/data";
 
 export default function EditarProducto() {
@@ -55,7 +55,8 @@ export default function EditarProducto() {
   }
 
   return (
-    <main className="m-3">
+    <Suspense fallback={<div>Loading ...</div>}>
+      <main className="m-3">
       <form action={editarProducto}
       className="flex flex-col justify-center items-center gap-6">
         <input type="number" value={id} required name="id"
@@ -114,6 +115,7 @@ export default function EditarProducto() {
         className="mt-3 block bg-blue-600 text-white font-normal text-xl
         p-3 rounded-full text-center w-full"/>
       </form>
-    </main>
+     </main> 
+    </Suspense>
   )
 }

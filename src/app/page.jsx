@@ -13,12 +13,14 @@ export default async function Home() {
     <main>
       <Link href={"productos/promociones"}
       className="block w-full bg-black text-white
-      text-base py-3 text-center font-semibold">Hasta <span className="text-[#FFFF00]">50 % </span> 
+      text-base py-3 text-center font-semibold
+      sm:text-xl ">Hasta <span className="text-[#FFFF00]">50 % </span> 
       de descuento en estos productos</Link>
       <Carroussel productosBanner={productosBanner}/>
       <section className="mt-5">
         <h2 className="text-2xl font-semibold p-3">Most Popular</h2>
-        <section className="flex overflow-x-auto w-full snap-mandatory snap-x">
+        <section className="flex overflow-x-auto w-full snap-mandatory snap-x
+        sm:grid sm:grid-cols-4 sm:place-items-center sm:overflow-hidden">
           {mostPopularProducts.map(prod => {
             return <Producto
             key={prod.id}

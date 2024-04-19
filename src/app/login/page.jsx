@@ -1,6 +1,7 @@
 "use client"
 import CredentialsForm from "@/components/CredentialsForm"
 import GithubButton from "@/components/GithubButton"
+import GoogleButton from "@/components/GoogleButton";
 import { useSession } from "next-auth/react"
 import { useRouter } from "next/navigation";
 
@@ -17,6 +18,7 @@ export default function Login() {
       <CredentialsForm />
       <hr className="bg-[#8C8C87] border-[1px] w-full"/>
       <GithubButton />
+      <GoogleButton />
     </div>
   )
 }

@@ -2,22 +2,25 @@ import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google"
 import GithubProvider from "next-auth/providers/github"
+import { checkLogin } from "@/data/data";
 
 const handler = NextAuth({
   providers: [
     CredentialsProvider({
     // The name to display on the sign in form (e.g. "Sign in with...")
     credentials: {
-      username: { label: "Email", type: "email", placeholder: "example@gmail.com" },
-      password: { label: "Password", type: "password" }
+      username: {},
+      password: {}
     },
     async authorize(credentials) {
       // Add logic here to look up the user from the credentials supplied
-      const user = {...credentials} 
+      const admin = await checkLogin(credentials.name, credentials.password)
 
-      if (user) {
+      if (admin) {
         // Any object returned will be saved in `user` property of the JWT
-        return user
+        return {
+          name: admin.rows[0].name,
+        }
       } else {
         // If you return null then an error will be displayed advising the user to check their details.
         return null
@@ -30,6 +33,10 @@ const handler = NextAuth({
       clientId: process.env.GITHUB_ID,
       clientSecret: process.env.GITHUB_SECRET,
     }),
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET
+    })
     // ...add more providers here
   ]
 })

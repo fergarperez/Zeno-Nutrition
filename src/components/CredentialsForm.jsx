@@ -11,17 +11,11 @@ export default function CredentialsForm() {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
 
-    const signInResponse = await signIn("credentials", {
-      email: data.get("name"),
+    await signIn("credentials", {
+      name: data.get("name"),
       password: data.get("password"),
       redirect: false,
     });
-
-    if(signInResponse && !signInResponse.error) {
-      router.push("/")
-    } else {
-      console.log("Error:" + signInResponse);
-    }
 
   }
 

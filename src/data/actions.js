@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { v2 as cloudinary } from "cloudinary";
 import { getImageById, getProductById } from "./data";
+import { signIn } from "next-auth/react";
 
 
 
@@ -174,3 +175,4 @@ async function updateImage(file, publicId, id) {
 async function updateFlavour() {
   return;
 }
+

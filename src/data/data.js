@@ -147,3 +147,27 @@ export async function deleteProduct(id) {
   revalidatePath("/perfil/admin")
   redirect("/perfil/admin");
 }
+
+export async function checkLogin(name, password) {
+  const bcrypt = require("bcrypt");
+
+  const res = await sql`SELECT * FROM usuarios
+  WHERE name = ${name}`;
+
+  if (res.rows.length === 0) {
+    console.log("User not found");
+    return; // Or handle this case appropriately
+  }
+
+  //Cogemos la pass hasheada de la bd y vemos si coincide
+  const passwordDB = res.rows[0].password;
+
+  // Checkeamos si ha ido bien y tiene respuesta y luego lo seteamos a la sesion
+  if(bcrypt.compareSync(password, passwordDB)) {
+    console.log("Coincide")
+    return {...res};
+  } else {
+    console.log("ERROR, la contraseña no coincide");
+    return false;
+  } 
+}

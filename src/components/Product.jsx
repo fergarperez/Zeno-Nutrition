@@ -21,7 +21,7 @@ export default function Producto({product}) {
         <Image
         className="object-contain h-[280px]"
         src={product.image}
-        width={500}
+        width={300}
         height={300}
         alt={product.title}/>
       </Link>
