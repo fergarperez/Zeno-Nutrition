@@ -1,12 +1,12 @@
 import Carroussel from "@/components/Carroussel";
 import Producto from "@/components/Product";
-import { getProductsBanner, getProductsExample } from "@/data/data";
+import { getProducts, getProductsBanner } from "@/data/data";
 import Link from "next/link"
 
 export default async function Home() {
   // Esto es para el ejemplo, cuando tengamos la base de datos
   // aqui cogeríamos los productos mas populares
-  const mostPopularProducts = await getProductsExample();
+  const mostPopularProducts = await getProducts();
   const productosBanner = await getProductsBanner()
 
   return (

@@ -23,16 +23,34 @@ export function CartProvider({children}) {
     const prodIndex = cart.findIndex(item => item.id === product.id);
 
     if(prodIndex >= 0) {
-      return;
+      const newCart = structuredClone(cart);
+      newCart[prodIndex].cantidad += 1;
+      return setCart(newCart);
     }
 
     const newCart = structuredClone(cart);
-    newCart.push(product);
+    newCart.push({
+      ...product,
+      cantidad: 1
+    });
     setCart(newCart)
   }
 
   function clearCart() {
     setCart([]);
+  }
+
+  function removeQuantityToItem(product) {
+    const prodIndex = cart.findIndex(item => item.id === product.id);
+
+    if(prodIndex >= 0) {
+      const newCart = structuredClone(cart)
+      if(newCart[prodIndex].cantidad === 1) return;
+      newCart[prodIndex].cantidad -= 1;
+      return setCart(newCart)
+    }
+
+    return;
   }
 
   function removeItemFromCart(product) {
@@ -44,7 +62,8 @@ export function CartProvider({children}) {
       cart,
       addToCart,
       clearCart,
-      removeItemFromCart
+      removeItemFromCart,
+      removeQuantityToItem
     }}>
     {children}
     </CartContext.Provider>

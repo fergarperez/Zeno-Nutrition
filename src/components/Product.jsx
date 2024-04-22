@@ -6,29 +6,29 @@ import { useCart } from "@/hooks/useCart"
 export default function Producto({product}) {
   const { cart, addToCart, clearCart } = useCart();
 
-  const newCategory = product.category.split("").map((char, index) => {
+  const newCategory = product.categoria.split("").map((char, index) => {
     if(index === 0) return char.toUpperCase();
     return char;
   }).join("");
 
-  const newPrice = product.price.toString().includes(".") ? 
-  product.price.toString().replace(".", ",") : product.price.toString();
+  const newPrice = product.precio.toString().includes(".") ? 
+  product.precio.toString().replace(".", ",") : product.precio.toString();
 
   return (
     <section
     className="flex flex-col justify-center items-center p-3 w-full snap-center">
       <Link href={`/${product.id}`}>
         <Image
-        className="object-contain h-[280px]"
-        src={product.image}
-        width={300}
-        height={300}
-        alt={product.title}/>
+        className="object-contain h-[325px]"
+        src={product.image.src}
+        width={400}
+        height={350}
+        alt={product.nombre}/>
       </Link>
       
       <div className="flex justify-between items-center gap-6 w-full mt-6">
         <Link href={`/${product.id}`} className="truncate">
-          <p className="font-bold">{product.title}</p>
+          <p className="font-bold">{product.nombre}</p>
           <p className="text-black opacity-60 font-bold">{newCategory}</p>
           <p className="opacity-75">{`${newPrice}€`}</p>
         </Link>
