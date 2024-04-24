@@ -59,7 +59,7 @@ export default function EditarProducto() {
       <main className="m-3">
       <form action={editarProducto}
       className="flex flex-col justify-center items-center gap-6">
-        <input type="number" value={id} required name="id"
+        <input type="number" defaultValue={id} required name="id"
         className="hidden"/>
         <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
           <p>Nombre: </p>

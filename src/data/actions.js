@@ -4,8 +4,8 @@ import { sql } from "@vercel/postgres";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { v2 as cloudinary } from "cloudinary";
-import { getImageById, getProductById } from "./data";
-import { signIn } from "next-auth/react";
+import { getProductById } from "./data";
+import { Resend } from "resend"; 
 
 
 
@@ -16,7 +16,8 @@ cloudinary.config({
 })
 
 export async function insertProduct(formData) {
-
+  const crypto = require("crypto");
+  const id = crypto.randomUUID();
   const sabores = formData.getAll("sabores");
 
   const form = {
@@ -33,8 +34,8 @@ export async function insertProduct(formData) {
 
   
   await sql`
-  INSERT INTO productos (nombre, categoria, stock, descripcion, precio)
-  VALUES (${form.name}, ${form.category}, ${form.stock}, ${form.description}, ${form.price})
+  INSERT INTO productos (id, nombre, categoria, stock, descripcion, precio)
+  VALUES (${id}, ${form.name}, ${form.category}, ${form.stock}, ${form.description}, ${form.price})
   `;
   
   await createImage(file, form.name)
@@ -115,7 +116,7 @@ export async function editarProducto(formData) {
 
   const file = form.image;
 
-  
+
   await sql`
   UPDATE productos 
   SET nombre = ${form.name} , categoria = ${form.category}, stock = ${form.stock}, descripcion = ${form.description}, precio = ${form.price}
@@ -174,5 +175,91 @@ async function updateImage(file, publicId, id) {
 
 async function updateFlavour() {
   return;
+}
+
+export async function createOrder(formData) {
+  const resend = new Resend(process.env.RESEND_API_KEY)
+  const crypto = require("crypto")
+  const id = crypto.randomUUID()
+
+  const form = {
+    name: formData.get("nombre"),
+    email: formData.get("email"),
+    city: formData.get("ciudad"),
+    direction: formData.get("direccion"),
+    cart: formData.get("carrito"),
+  };
+
+  const date = new Date()
+  const newDate = date.toISOString().split("T")[0];
+
+  const cart = JSON.parse(form.cart);
+  const total = cart.reduce((sum, prod) => sum + +(prod.precio * prod.cantidad), 0);
+
+  let emailBody = `<h1>Pedido ${id}</h1>
+<p>Estimado/a ${form.name},</p>
+<p>Tu pedido ${id} ha sido aceptado.</p>
+<p>Aquí tienes un resumen de tu pedido y los detalles de entrega:</p>
+<ul>
+  <li><strong>Nombre:</strong> ${form.name}</li>
+  <li><strong>Email:</strong> ${form.email}</li>
+  <li><strong>Ciudad:</strong> ${form.city}</li>
+  <li><strong>Dirección:</strong> ${form.direction}</li>
+</ul>
+<p>Detalle del pedido:</p>
+<table border="1">
+  <tr>
+    <th>Producto</th>
+    <th>Precio unitario</th>
+    <th>Cantidad</th>
+    <th>Total</th>
+  </tr>`;
+
+cart.forEach((item) => {
+  const itemTotal = item.precio * item.cantidad;
+  emailBody += `
+  <tr>
+    <td>${item.nombre}</td>
+    <td>${item.precio}€</td>
+    <td>${item.cantidad}</td>
+    <td>${itemTotal}€</td>
+  </tr>`;
+});
+
+emailBody += `
+<tr>
+  <td colspan="3"><strong>Total:</strong></td>
+  <td>${total}€</td>
+</tr>
+</table>
+<br>
+<p>Debes ingresar ${total}€ a esta cuenta: ES 3132 3133 4214 3131</p>`;
+
+
+await sql`INSERT INTO pedidos (id, total, fecha, direccionenvio)
+VALUES (${id}, ${total}, ${newDate}, ${form.direction})`
+
+cart.forEach(async (product) => {
+    await sql`INSERT INTO pedidos_productos(id_pedidos, id_producto, cantidad)
+    VALUES (${id}, ${product.id}, ${product.cantidad})`;
+  })
+
+const res = await sql`SELECT * FROM usuarios WHERE name = admin`;
+const admin = res.rows[0];
+console.log(admin)
+  
+  
+  // ? Esto va bien, solo tengo que cambiar el from email y el to al cliente y admin
+  /* await resend.emails.send({
+    from: 'Zeno Nutrition <onboarding@resend.dev>',
+    to: [`${form.email}`, `${admin.email}`],
+    subject: `Pedido Zeno Nutrition ${id}`,
+    html: emailBody,
+  });
+  */
+  revalidatePath("/");
+  redirect("/")
+
+
 }
 

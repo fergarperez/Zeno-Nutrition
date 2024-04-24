@@ -8,6 +8,7 @@ import CartProduct from "./CartProduct";
 export default function Cart() {
   const { cart, addToCart, clearCart } = useCart();
   const cartRef = useRef();
+  const total = cart.reduce((sum, prod) => sum + +(prod.precio * prod.cantidad), 0);
 
   function handleClick() {
     if(cartRef.current.classList.value.includes("active")) {
@@ -40,16 +41,31 @@ export default function Cart() {
         <div>
           <p className="text-xl">Tu cesta está vacía</p>
           <p className="text-xl mt-6">Ve a ver nuestros productos más recientes</p>
-          <Button text={"Novedades"} />
+          <Button text={"Novedades"} href={"productos"}/>
         </div>
         }
         </ul>
       </section>
+      {
+        cart?.length !== 0 &&
+        <section>
+          <hr className="bg-black mt-3"/>
+          <p className="text-2xl mt-3 text-end font-[500] ">Total: {total + "€"}</p>
+        </section>
+      }
       <div className="flex justify-between items-center gap-3">
-        <Button text="Ir al carrito" href="productos"/>
         <button className="w-full rounded-3xl bg-black mt-7
         bg-opacity-70 text-white py-3 font-bold text-[18px]"
         onClick={() => clearCart()}>Vaciar Carrito</button>
+
+      {
+        cart?.length !== 0 &&
+        <a href="/carrito"
+        className="w-full rounded-3xl bg-black mt-7
+        bg-opacity-70 text-white py-3 font-bold text-[18px] text-center">
+          Finalizar compra
+        </a>
+      }
       </div>
     </section>
   )

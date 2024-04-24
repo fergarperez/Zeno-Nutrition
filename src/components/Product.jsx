@@ -19,7 +19,7 @@ export default function Producto({product}) {
     className="flex flex-col justify-center items-center p-3 w-full snap-center">
       <Link href={`/${product.id}`}>
         <Image
-        className="object-contain h-[325px]"
+        className="object-cover px-5 h-[325px]"
         src={product.image.src}
         width={400}
         height={350}

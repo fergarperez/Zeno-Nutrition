@@ -30,7 +30,7 @@ async function seedProducts(client) {
   try {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS productos (
-      id SERIAL PRIMARY KEY,
+      id INT PRIMARY KEY,
       nombre VARCHAR(255) NOT NULL,
       categoria VARCHAR(255) NOT NULL,
       stock INT NOT NULL,
@@ -98,7 +98,7 @@ async function seedPedidos(client) {
   try {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS pedidos (
-      id SERIAL PRIMARY KEY,
+      id INT PRIMARY KEY,
       id_usuario INT NOT NULL,
       total VARCHAR(30) NOT NULL,
       fecha TIMESTAMP NOT NULL,
