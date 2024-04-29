@@ -30,7 +30,7 @@ async function seedProducts(client) {
   try {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS productos (
-      id INT PRIMARY KEY,
+      id VARCHAR(255) PRIMARY KEY,
       nombre VARCHAR(255) NOT NULL,
       categoria VARCHAR(255) NOT NULL,
       stock INT NOT NULL,
@@ -55,7 +55,7 @@ async function seedFotos(client) {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS fotos (
       id SERIAL PRIMARY KEY,
-      id_producto INT NOT NULL,
+      id_producto VARCHAR(255) NOT NULL,
       src TEXT NOT NULL,
       public_id TEXT NOT NULL UNIQUE,
       file_name VARCHAR(255) NOT NULL,
@@ -78,7 +78,7 @@ async function seedFlavours(client) {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS sabores (
       id SERIAL PRIMARY KEY,
-      id_producto INT NOT NULL,
+      id_producto VARCHAR(255) NOT NULL,
       sabor VARCHAR(50) NOT NULL,
       FOREIGN KEY (id_producto) REFERENCES productos(id) ON DELETE CASCADE
       );
@@ -98,7 +98,7 @@ async function seedPedidos(client) {
   try {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS pedidos (
-      id INT PRIMARY KEY,
+      id VARCHAR(255) PRIMARY KEY,
       id_usuario INT NOT NULL,
       total VARCHAR(30) NOT NULL,
       fecha TIMESTAMP NOT NULL,
@@ -121,8 +121,8 @@ async function seedPedidosProductos(client) {
   try {
     const createTable = await client.sql`
     CREATE TABLE IF NOT EXISTS pedidos_productos (
-      id_pedidos INT NOT NULL,
-      id_producto INT NOT NULL,
+      id_pedidos VARCHAR(255) NOT NULL,
+      id_producto VARCHAR(255) NOT NULL,
       cantidad INT NOT NULL,
       FOREIGN KEY (id_producto) REFERENCES productos(id),
       FOREIGN KEY (id_pedidos) REFERENCES pedidos(id)

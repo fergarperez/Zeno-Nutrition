@@ -23,7 +23,9 @@ export default async function Home() {
       <section className="mt-5">
         <h2 className="text-2xl font-semibold p-3">Most Popular</h2>
         <section className="flex overflow-x-auto w-full snap-mandatory snap-x
-        sm:grid sm:grid-flow-col sm:place-items-center sm:overflow-hidden">
+        min-[450px]:grid min-[450px]:items-center min-[450px]:justify-items-center  
+        min-[450px]:overflow-hidden min-[450px]:text-sm
+        min-[450px]:gap-6 productos">
           {mostPopularProducts.map(prod => {
             return <Producto
             key={prod.id}

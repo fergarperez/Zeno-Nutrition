@@ -24,7 +24,7 @@ export default function CartProduct({product}) {
       <div className="flex justify-between items-center gap-5 self-start">
         <Image
         className="object-contain"
-        src={product.image.src}
+        src={product.imagen.src}
         width={85}
         height={85}
         alt={product.nombre}/>

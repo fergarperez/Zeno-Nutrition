@@ -242,7 +242,12 @@ VALUES (${id}, ${total}, ${newDate}, ${form.direction})`
 cart.forEach(async (product) => {
     await sql`INSERT INTO pedidos_productos(id_pedidos, id_producto, cantidad)
     VALUES (${id}, ${product.id}, ${product.cantidad})`;
+
+    await sql`UPDATE productos
+             set stock = ${product.stock}
+             where id = ${product.id}`
   })
+
 
 const res = await sql`SELECT * FROM usuarios WHERE name = admin`;
 const admin = res.rows[0];

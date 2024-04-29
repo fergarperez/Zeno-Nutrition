@@ -118,8 +118,8 @@ export async function getProducts() {
   const res = await sql`SELECT * FROM productos`;
   const products = res.rows;
   const newProductsPromises = products.map(async (prod) => {
-    const image = await getImageById(prod.id);
-    return {...prod, image}
+    const imagen = await getImageById(prod.id);
+    return {...prod, imagen}
   })
   const newProducts = await Promise.all(newProductsPromises);
   return newProducts;

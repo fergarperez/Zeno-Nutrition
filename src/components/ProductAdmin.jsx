@@ -4,9 +4,9 @@ import Link from "next/link"
 import EditIcon from "@/assets/icons/edit-icon.svg"
 import DeleteIcon from "@/assets/icons/delete-icon.svg"
 
-export default function ProductAdmin({ id, filter, title, price, category, image }) {
+export default function ProductAdmin({ id, filter, title, price, category, imagen }) {
   // FIXME: Si image es un array de varios, hacer un .find del que tenga el mismo title
-  const src = image.src;
+  const src = imagen.src;
   const newCategory = category.split("").map((char, index) => {
     if(index === 0) return char.toUpperCase();
     return char;

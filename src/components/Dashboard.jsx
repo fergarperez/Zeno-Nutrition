@@ -92,7 +92,7 @@
                     title={producto.nombre}
                     category={producto.categoria}
                     price={producto.precio}
-                    image={producto.image} />
+                    imagen={producto.imagen} />
                   )
                 })
               }

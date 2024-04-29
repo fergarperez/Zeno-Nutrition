@@ -47,7 +47,8 @@ export default function Carroussel({productosBanner}) {
     className="relative w-full">
       <Image className="absolute z-10 top-[50%] translate-y-[-50%] h-full"
       src={ArrowLeft} alt="Arrow Left Icon" onClick={handleLeftClick}/>
-      <Image className="w-full -z-10 md:max-h-96 md:object-cover"
+      <Image className="w-full -z-10 min-[450px]:max-h-96 min-[600px]:max-h-[470px] 
+      min-[450px]:object-cover"
       src={carrousselItem.image} width={300} height={300} alt={carrousselItem.title}/>
       <Image className="absolute right-0 z-10 top-[50%] translate-y-[-50%] h-full"
       src={ArrowRight} alt="Arrow Right Icon" onClick={handleRightClick}/>

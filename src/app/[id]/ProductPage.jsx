@@ -5,24 +5,19 @@ import AddIcon from "@/assets/icons/plus.svg"
 import { useCart } from "@/hooks/useCart";
 
 export default function ProductPage({producto}) {
-  const newCategory = producto.category.split("").map((char, index) => {
-    if(index === 0) return char.toUpperCase();
-    return char;
-  }).join("");
-
   const { addToCart } = useCart();
 
   return (
     <main className="p-3 mt-5">
-      <h1 className="text-3xl font-semibold">{producto.title}</h1>
-      <p className="text-[#F83625] text-lg font-bold mt-3">{newCategory}</p>
+      <h1 className="text-3xl font-semibold">{producto?.nombre}</h1>
+      <p className="text-[#F83625] text-lg font-bold mt-3">{producto?.categoria}</p>
       <Image
-      className="object-contain bg-gray w-full h-[442px]"
-      src={producto.image}
+      className="object-contain bg-gray w-full mt-4"
+      src={producto?.imagen?.src}
       width={300}
       height={300}
-      alt={producto.title}/>
-      <p className="text-2xl opacity-70 mt-8">{`${producto.price}€`}</p>
+      alt={producto?.nombre}/>
+      <p className="text-2xl opacity-70 mt-8">{`Precio: ${producto?.precio}€`}</p>
       {/* TODO: Aqui deberia hacer un map de todos los sabores
       en forma de boton y que tengan un onClick que hará que se muestren selectos */} 
       <div className="flex justify-between items-center mt-3">
@@ -37,6 +32,10 @@ export default function ProductPage({producto}) {
         onClick={() => addToCart(producto)}>
           Add to cart
         </button>
+      </div>
+      <div>
+        <p className="text-3xl font-semibold mt-7">Descripción</p>
+        <p className="mt-3">{producto?.descripcion}</p>
       </div>
     </main>
   )

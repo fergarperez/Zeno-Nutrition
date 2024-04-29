@@ -7,7 +7,7 @@ export default function BuyProduct({product}) {
       <div className="flex justify-between items-center gap-5 self-start">
         <Image
         className="object-contain"
-        src={product.image.src}
+        src={product.imagen.src}
         width={50}
         height={50}
         alt={product.nombre}/>
