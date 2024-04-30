@@ -1,13 +1,19 @@
 import Carroussel from "@/components/Carroussel";
 import Producto from "@/components/Product";
-import { getProducts, getProductsBanner } from "@/data/data";
+import { getProducts, getProductsBanner, insertUser } from "@/data/data";
+import { getServerSession } from "next-auth";
 import Link from "next/link"
 
 export default async function Home() {
   // Esto es para el ejemplo, cuando tengamos la base de datos
   // aqui cogeríamos los productos mas populares
+  const session = await getServerSession()
+  if(session) {
+    await insertUser(session.user)
+  }
   const mostPopularProducts = await getProducts();
-  const productosBanner = await getProductsBanner()
+  const productosBanner = await getProductsBanner();
+
 
   return (
     <main>

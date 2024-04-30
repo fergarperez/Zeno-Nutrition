@@ -188,13 +188,13 @@ export async function createOrder(formData) {
     city: formData.get("ciudad"),
     direction: formData.get("direccion"),
     cart: formData.get("carrito"),
+    total: formData.get("total")
   };
 
   const date = new Date()
   const newDate = date.toISOString().split("T")[0];
 
   const cart = JSON.parse(form.cart);
-  const total = cart.reduce((sum, prod) => sum + +(prod.precio * prod.cantidad), 0);
 
   let emailBody = `<h1>Pedido ${id}</h1>
 <p>Estimado/a ${form.name},</p>
@@ -229,15 +229,15 @@ cart.forEach((item) => {
 emailBody += `
 <tr>
   <td colspan="3"><strong>Total:</strong></td>
-  <td>${total}€</td>
+  <td>${form.total}€</td>
 </tr>
 </table>
 <br>
-<p>Debes ingresar ${total}€ a esta cuenta: ES 3132 3133 4214 3131</p>`;
+<p>Debes ingresar ${form.total}€ a esta cuenta: ES 3132 3133 4214 3131</p>`;
 
 
 await sql`INSERT INTO pedidos (id, total, fecha, direccionenvio)
-VALUES (${id}, ${total}, ${newDate}, ${form.direction})`
+VALUES (${id}, ${form.total}, ${newDate}, ${form.direction})`
 
 cart.forEach(async (product) => {
     await sql`INSERT INTO pedidos_productos(id_pedidos, id_producto, cantidad)
@@ -264,7 +264,23 @@ console.log(admin)
   */
   revalidatePath("/");
   redirect("/")
+}
+
+export async function updateUser(formData) {
+  
+  const form = {
+    name: formData.get("nombre"),
+    email: formData.get("email"),
+    ciudad: formData.get("ciudad"),
+    direccion: formData.get("direccion"),
+  };
 
 
+
+  await sql`
+  UPDATE usuarios 
+  SET name = ${form.name}, email = ${form.email}, dirección = ${form.direccion}, ciudad = ${form.ciudad}
+  WHERE name = ${form.name}
+  `;
 }
 

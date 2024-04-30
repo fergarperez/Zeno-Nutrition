@@ -171,3 +171,16 @@ export async function checkLogin(name, password) {
     return false;
   } 
 }
+
+export async function insertUser(user) {
+  const res = await sql`SELECT * FROM usuarios WHERE name = ${user.name}`
+  if(res.rows.length === 0) {
+    await sql`INSERT INTO usuarios (name, email, rol)
+    VALUES (${user.name}, ${user.email}, 'registrado')`
+  }
+}
+
+export async function getUser(user) {
+  const res = await sql`SELECT * FROM usuarios WHERE name = ${user.name}`
+  return res.rows[0];
+}
