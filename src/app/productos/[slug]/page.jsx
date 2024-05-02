@@ -1,16 +1,24 @@
-"use client"
+import ProductosHeader from "@/components/ProductosHeader";
+import { getProducts } from "@/data/data";
+import Producto from "@/components/Product";
 import { useSession } from "next-auth/react";
 
-export default function Page({params}) {
-  let title = params.slug;
-  if(title.includes("-")) {
-    title = title.replaceAll("-", " ");
-  }
-
-  let newTitle = title.split(" ").map(item => {
-    return item.replace(item[0], item[0].toUpperCase());
-  }).join(" ");
-
-
-  return <h1 className="text-3xl font-bold m-3">{newTitle}</h1>
+export default async function Page({params}) {
+  const productos = await getProducts();
+  return (
+    <main>
+      <ProductosHeader productos={productos} />
+      <section className="flex flex-col justify-between items-center max-w-full">
+          {
+            productos.map(prod => {
+              return (
+                  <Producto
+                  key={prod.id}
+                  product={prod}/>
+              )
+            })
+          }
+        </section>
+    </main>
+  )
 }

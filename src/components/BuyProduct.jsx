@@ -16,7 +16,7 @@ export default function BuyProduct({product}) {
           <p className="font-bold">{product.nombre}</p>
           <p className="text-black opacity-60 font-bold">{product.categoria}</p>
           <p>Cantidad: {product.cantidad}</p>
-          <p className="text-base ">{`${product.precio}€`}</p>
+          <p className="text-base ">{`${product.precio}€ x ${product.cantidad} = ${product.precio * product.cantidad}€`}</p>
         </div>
       </div>
       

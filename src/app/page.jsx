@@ -32,7 +32,7 @@ export default async function Home() {
         min-[450px]:grid min-[450px]:items-center min-[450px]:justify-items-center  
         min-[450px]:overflow-hidden min-[450px]:text-sm
         min-[450px]:gap-6 productos">
-          {mostPopularProducts.map(prod => {
+          {mostPopularProducts.slice(0,5).map(prod => {
             return <Producto
             key={prod.id}
             product={prod} />

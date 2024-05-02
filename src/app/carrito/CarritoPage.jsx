@@ -10,10 +10,6 @@ export default function CarritoPage({user}) {
   const router = useRouter();
   const {data: session, status} = useSession();
   const { cart, addToCart, clearCart } = useCart();
-  
-  if(cart.length === 0) {
-    router.push("/")
-  }
 
   const total = cart.reduce((sum, prod) => sum + +(prod.precio * prod.cantidad), 0);
   let newTotal = null;

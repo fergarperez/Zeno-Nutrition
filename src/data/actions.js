@@ -192,7 +192,6 @@ export async function createOrder(formData) {
   };
 
   const date = new Date()
-  const newDate = date.toISOString().split("T")[0];
 
   const cart = JSON.parse(form.cart);
 
@@ -235,9 +234,9 @@ emailBody += `
 <br>
 <p>Debes ingresar ${form.total}€ a esta cuenta: ES 3132 3133 4214 3131</p>`;
 
-
+// ! FIXME
 await sql`INSERT INTO pedidos (id, total, fecha, direccionenvio)
-VALUES (${id}, ${form.total}, ${newDate}, ${form.direction})`
+VALUES (${id}, ${form.total}, ${date}, ${form.direction})`
 
 cart.forEach(async (product) => {
     await sql`INSERT INTO pedidos_productos(id_pedidos, id_producto, cantidad)
@@ -249,9 +248,8 @@ cart.forEach(async (product) => {
   })
 
 
-const res = await sql`SELECT * FROM usuarios WHERE name = admin`;
+const res = await sql`SELECT * FROM usuarios WHERE name = 'admin'`;
 const admin = res.rows[0];
-console.log(admin)
   
   
   // ? Esto va bien, solo tengo que cambiar el from email y el to al cliente y admin
@@ -274,8 +272,6 @@ export async function updateUser(formData) {
     ciudad: formData.get("ciudad"),
     direccion: formData.get("direccion"),
   };
-
-
 
   await sql`
   UPDATE usuarios 

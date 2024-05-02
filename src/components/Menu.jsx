@@ -22,12 +22,12 @@ export default function Menu() {
        <Image src={XIcon} width={24} height={24} alt="X Icon"
        onClick={handleClick} className="cursor-pointer"/>
       </div>
-      <section className="mt-5 flex flex-col gap-1">
-        <MenuItem link="Nuevos Productos"/>
+      <ul className="mt-5 flex flex-col gap-1">
+        <MenuItem link="Nuevos Productos" />
         <MenuItem link="Productos mas Top"/>
         <MenuItem link="Comprar por Categoria"/>
         <MenuItem link="Ofertas Especiales"/>
-      </section>
+      </ul>
       <Button text="Ver todos" href="productos"/>
     </section>
   )

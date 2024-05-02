@@ -135,6 +135,11 @@ export async function getProductById(id) {
   return newProduct[0];
 }
 
+export async function getCategorias() {
+  const res = await sql`SELECT categoria FROM productos GROUP BY categoria`
+  return res.rows
+}
+
 export async function deleteProduct(id) {
 
   const image = await getImageById(id)

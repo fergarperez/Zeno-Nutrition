@@ -17,12 +17,12 @@ export default function Carroussel({productosBanner}) {
 
     if(currentIndex !== -1 && currentIndex > 0) {
       setCarrousselItem(productosBanner[currentIndex - 1]);
-      carroussel.current.firstElementChild.disabled = false;
-      carroussel.current.firstElementChild.style.opacity = "1";
+      carroussel.current.firstElementChild.nextElementSibling.disabled = false;
+      carroussel.current.firstElementChild.nextElementSibling.style.opacity = "1";
       carroussel.current.lastElementChild.style.opacity = "1";
     } else {
-      carroussel.current.firstElementChild.disabled = true;
-      carroussel.current.firstElementChild.style.opacity = "0.6";
+      carroussel.current.firstElementChild.nextElementSibling.disabled = true;
+      carroussel.current.firstElementChild.nextElementSibling.style.opacity = "0.6";
     }
   }
 
@@ -35,7 +35,7 @@ export default function Carroussel({productosBanner}) {
       setCarrousselItem(productosBanner[currentIndex + 1]);
       carroussel.current.lastElementChild.disabled = false;
       carroussel.current.lastElementChild.style.opacity = "1";
-      carroussel.current.firstElementChild.style.opacity = "1";
+      carroussel.current.firstElementChild.nextElementSibling.style.opacity = "1";
     } else {
       carroussel.current.lastElementChild.disabled = true;
       carroussel.current.lastElementChild.style.opacity = "0.6";
@@ -45,6 +45,7 @@ export default function Carroussel({productosBanner}) {
   return (
     <section ref={carroussel}
     className="relative w-full">
+      <h2 className="text-2xl font-semibold p-3 absolute">Nuestras Novedades</h2>
       <Image className="absolute z-10 top-[50%] translate-y-[-50%] h-full"
       src={ArrowLeft} alt="Arrow Left Icon" onClick={handleLeftClick}/>
       <Image className="w-full -z-10 min-[450px]:max-h-96 min-[600px]:max-h-[470px] 
