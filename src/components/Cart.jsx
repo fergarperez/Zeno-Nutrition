@@ -18,7 +18,7 @@ export default function Cart() {
 
   return (
     <section className="fixed bg-white w-full z-20 top-0 right-0 
-    animate-slideRight hidden p-4 h-screen overflow-y-auto sm:max-w-96"
+    animate-slideRight hidden p-4 h-screen overflow-y-auto min-[450px]:max-w-96"
     ref={cartRef}>
       <div className="flex justify-between items-center">
        <h2 className="text-3xl font-bold">CESTA</h2>

@@ -35,7 +35,8 @@ export default function FormCreateProduct() {
   }
 
   return (
-    <main className="m-3">
+    <main className="m-3 min-[450px]:max-w-[600px] min-[450px]:mx-auto">
+      <h1 className="font-semibold text-3xl mb-6">Crea un Producto</h1>
       <form action={insertProduct}
       className="flex flex-col justify-center items-center gap-6">
         <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">

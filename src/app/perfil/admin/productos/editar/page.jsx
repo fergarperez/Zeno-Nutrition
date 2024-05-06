@@ -56,7 +56,11 @@ export default function EditarProducto() {
 
   return (
     <Suspense fallback={<div>Loading ...</div>}>
-      <main className="m-3">
+      <main className="m-3 min-[450px]:max-w-[600px] min-[450px]:mx-auto">
+      <h1 className="font-semibold text-3xl mb-6">
+        <p className="mb-3">Editando el Producto </p>
+        <p>{producto && producto.nombre}</p>
+      </h1>
       <form action={editarProducto}
       className="flex flex-col justify-center items-center gap-6">
         <input type="number" defaultValue={id} required name="id"

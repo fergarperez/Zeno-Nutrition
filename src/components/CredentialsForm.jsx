@@ -30,7 +30,7 @@ export default function CredentialsForm() {
         <input type="password" name="password" placeholder="Password"
         required
         className="border-[#D9D9D9] border-2 p-3 w-full rounded-lg" />
-        <input type="submit" value="Log in"
+        <input type="submit" value="Login"
         className="bg-[#D94A4A] p-3 w-full rounded-lg text-white font-bold" />  
       </form>
       <p className="text-sm">Just for admin</p>

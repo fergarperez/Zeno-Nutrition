@@ -19,8 +19,9 @@ export default function CarritoPage({user}) {
   }
 
   return (
-    <section className="w-full p-4">
-      <h1 className="text-3xl font-semibold">Compra</h1>
+    <section className="w-full p-4 min-[450px]:max-w-[900px] min-[450px]:mx-auto">
+      <h1 className="text-3xl font-semibold min-[450px]:mt-12
+      min-[450px]:text-4xl">Compra</h1>
       <section className="">
         {
           cart.map(prod => {
@@ -29,8 +30,9 @@ export default function CarritoPage({user}) {
         }
       </section>
       <section>
-          <hr className="bg-black mt-3"/>
-          <div className="text-[18px] mt-3 font-[500] flex">Total: {
+          <hr className="bg-black mt-3 "/>
+          <div className="text-[18px] mt-3 font-[500] flex
+          min-[450px]:text-xl">Total: {
             newTotal ?
             <p><span className="line-through opacity-70 m-1">{total + "€"}</span> 
             {newTotal + "€"} <span className="text-red-500 m-1">5% de Descuento</span></p> : 

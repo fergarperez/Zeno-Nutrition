@@ -6,10 +6,10 @@ export default function BuyProduct({product}) {
     className="p-3 w-full">
       <div className="flex justify-between items-center gap-5 self-start">
         <Image
-        className="object-contain"
+        className="object-contain w-24 h-24 min-[450px]:w-40 min-[450px]:h-40"
         src={product.imagen.src}
-        width={50}
-        height={50}
+        width={150}
+        height={150}
         alt={product.nombre}/>
         
         <div className="flex flex-col justify-center items-start w-full">

@@ -16,9 +16,9 @@ export default function ProductAdmin({ id, filter, title, price, category, image
 
   return (
     <section 
-    className="flex flex-col justify-center items-center py-3 w-full">
+    className="flex flex-col justify-center items-center py-3 w-full ">
       <Image
-      className="object-cover h-[300px]"
+      className="object-cover h-[300px] min-[450px]:h-[120px] min-[450px]:object-contain"
       src={src}
       width={370}
       height={270}

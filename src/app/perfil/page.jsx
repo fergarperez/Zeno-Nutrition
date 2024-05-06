@@ -12,7 +12,7 @@ export default async function Page() {
   
   return (
 
-    <main className="m-3">
+    <main className="m-3 min-[450px]:max-w-[900px] min-[450px]:mx-auto">
       <h1 className="text-3xl font-bold p-3">Configura tu perfil</h1>
       <form action={updateUser}
       className="flex flex-col justify-center items-center gap-6 mt-3">

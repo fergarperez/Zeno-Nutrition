@@ -13,14 +13,17 @@ export default function ProductosHeader({productos}) {
 
   return (
     <section>
-      <section className="p-8 py-12 bg-[#8C8C87] bg-opacity-30 w-full
-      flex flex-col justify-between gap-2">
-        <h1 className="text-3xl font-bold">{newPath}</h1>
-        <p>Mira nuestros productos</p>
-        <p className="opacity-70">{`${productos.length} Productos`}</p>
+      <section className="p-8 py-12 bg-[#8C8C87] bg-opacity-30 w-full">
+        <div className="flex flex-col justify-between gap-2 min-[450px]:max-w-[900px]
+        min-[450px]:mx-auto">
+          <h1 className="text-3xl font-bold">{newPath}</h1>
+          <p>Mira nuestros productos</p>
+          <p className="opacity-70">{`${productos.length} Productos`}</p>
+        </div>
       </section>
-      <section className="m-3 flex justify-between items-center">
-        <Button text="Filtros"/>
+      <section className="m-3 flex justify-between items-center
+      min-[450px]:mx-auto min-[450px]:max-w-[900px]">
+        {/* <Button text="Filtros"/> */}
       </section>
     </section>
   )

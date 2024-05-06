@@ -59,28 +59,33 @@
     }
 
     return (
-        <main>
+        <main className="min-[450px]:max-w-[1100px] min-[450px]:mx-auto">
           <nav>
             <ul className="flex justify-around items-center p-3
             font-semibold text-base">
               <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal
-              border-[#A4A4A4] border-2 drop-shadow-2xl"
+              border-[#A4A4A4] border-2 drop-shadow-2xl hover:cursor-pointer"
               onClick={handleClick}>Productos</li>
-              <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal"
+              <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal
+              hover:cursor-pointer"
               onClick={handleClick}>Usuarios</li>
-              <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal"
+              <li className="bg-[#D9D9D9] px-4 py-1 rounded-[20px] font-normal
+              hover:cursor-pointer"
               onClick={handleClick}>Facturas</li>
             </ul>
           </nav>
           <section className="mx-6 mt-8">
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center min-[450px]:mb-6">
               <h1 className="text-2xl font-[500]">{filter}</h1>
               <Link href={`/perfil/admin/${filter.toLowerCase()}/create`}>
                 <Image src={AddIcon} width={24} height={24} alt="Mathematic plus Icon"
                 className="bg-[#D9D9D9] rounded-md"/>
               </Link>
             </div>
-            <section className="flex flex-col gap-6 justify-center items-center">
+            <section className="flex flex-col gap-6 justify-center items-center productos
+            min-[450px]:grid min-[450px]:items-center min-[450px]:justify-items-center  
+            min-[450px]:overflow-hidden min-[450px]:text-sm
+            min-[450px]:gap-6">
               {
                 filter === "Productos" &&
                 productos.map(producto => {
