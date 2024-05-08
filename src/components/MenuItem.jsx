@@ -1,6 +1,6 @@
 import NavIcon from "@/assets/icons/NavIcon";
 import NavIconReverse from "@/assets/icons/NavIconReverse";
-import { getCategorias, getProducts } from "@/data/data";
+import { getCategories, getProducts } from "@/data/data";
 import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
@@ -11,53 +11,53 @@ export default function MenuItem({link}) {
   const pathname = usePathname();
   const router = useRouter();
 
-  let filter = searchParams.get("filter");
-    filter = filter ? filter : "";
+  let menuFilter = searchParams.get("menuFilter");
+    menuFilter = menuFilter ? menuFilter : "";
 
   useEffect(() => {
     async function fetchData() {
-      if(filter === "Nuevos Productos") {
+      if(menuFilter === "Nuevos Productos") {
         const res = await getProducts();
         setProductos(res)
-      } else if (filter === "Productos mas Top") {
+      } else if (menuFilter === "Productos mas Top") {
         const res = await getProducts();
         setProductos(res)
-      } else if (filter === "Comprar por Categoria") {
-        const res = await getCategorias();
+      } else if (menuFilter === "Comprar por Categoria") {
+        const res = await getCategories();
         setProductos(res)
-      } else if (filter === "Ofertas Especiales") {
+      } else if (menuFilter === "Ofertas Especiales") {
         const res = await getProducts();
         setProductos(res)
       }
     }
     fetchData()
-  }, [filter])
+  }, [menuFilter])
 
+  //FIXME: fix this animation with framer motion
   function handleClick(e) {
     const params = new URLSearchParams(searchParams);
     const elem = e.target;
 
     Array.from(nav.current.parentElement.children).forEach(li => {
+      //Miramos en el menu que elemento está activo y lo quitamos
       li.lastElementChild.classList.remove("active");
-      nav.current.firstElementChild.children[1].classList.toggle("hide");
-      nav.current.firstElementChild.lastElementChild.classList.toggle("active");
+
     });
 
     const data = elem.textContent;
       if(data) {
-        params.set("filter", data);
+        params.set("menuFilter", data);
       } else {
-        params.delete("filter");
+        params.delete("menuFilter");
       }
 
       router.replace(`${pathname}?${params.toString()}`)
     
     subNav.current.classList.toggle("active");
-    nav.current.firstElementChild.children[1].classList.toggle("hide");
-    nav.current.firstElementChild.lastElementChild.classList.toggle("active");
 
   }
 
+  // FIXME: Fix this, this should be an <a> tag 
   return (
     <li onClick={handleClick}
         ref={nav} key={link}
@@ -73,14 +73,15 @@ export default function MenuItem({link}) {
         <ul className="w-full flex flex-col justify-start">
           {/* Va a ver que hacer un MenuSubItem para que cada uno tengo sus enlaces */}
           {
-            productos.length !== 0 && filter !== "Comprar por Categoria" ? productos.map(prod => {
+            productos.length !== 0 && menuFilter !== "Comprar por Categoria" ? productos.map(prod => {
               
               return (
                 <li key={prod.id}>
                   <a href={`/${prod.id}`}>{prod.nombre}</a>
                 </li>
               )
-            }) :  productos.map((productos, i) => {
+            }) : productos.map((productos) => {
+
               const uniqueID = () => {
                 return '_' + Math.random().toString(36).substr(2, 9);
               };

@@ -4,7 +4,7 @@
   import AddIcon from "@/assets/icons/add-icon.svg"
   import { useSearchParams, usePathname, useRouter } from "next/navigation";
   import ProductAdmin from "./ProductAdmin";
-  import { getProducts, getCloudinaryImage } from "@/data/data";
+  import { getProducts } from "@/data/data";
   import { useState, useEffect } from "react";
 
 

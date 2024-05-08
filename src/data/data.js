@@ -135,9 +135,20 @@ export async function getProductById(id) {
   return newProduct[0];
 }
 
-export async function getCategorias() {
+export async function getCategories() {
   const res = await sql`SELECT categoria FROM productos GROUP BY categoria`
   return res.rows
+}
+
+export async function getProductsByCategory(category) {
+  const res = await sql`SELECT * FROM productos where categoria = ${category}`
+  const products = res.rows;
+  const newProductsPromises = products.map(async (prod) => {
+    const imagen = await getImageById(prod.id);
+    return {...prod, imagen}
+  })
+  const newProducts = await Promise.all(newProductsPromises);
+  return newProducts;
 }
 
 export async function deleteProduct(id) {
