@@ -25,7 +25,7 @@ export default async function Page({params}) {
   // This piece of code, what does is depending in what the productos/[slug] is
   // we get different prodcuts
   const products = category ? await getProductsByCategory(category.categoria) :
-  slug === "Nuevos productos" ? getNewestProducts() :
+  slug === "Nuevos Productos" ? getNewestProducts() :
   slug === "Productos Mas Top" ? getMostPopularProducts() :
   slug === "Ofertas especiales" ? getProdcutsInOffer() : null;
 

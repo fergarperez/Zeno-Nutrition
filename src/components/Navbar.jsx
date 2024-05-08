@@ -17,6 +17,8 @@ const zeyada = Zeyada({subsets: ['latin'], weight: '400'})
 export default function Navbar() {
   const navbar = useRef();
   const { cart } = useCart();
+  console.log(cart)
+  const totalProducts = cart.reduce((sum, prod) => sum + prod.cantidad, 0);
 
   const {data: session} = useSession();
 
@@ -62,7 +64,7 @@ export default function Navbar() {
             onClick={handleCartClick}
             className='cursor-pointer'/>
             <span className='absolute h-full z-10 -right-3 rounded-full w-full
-            bg-blue-500 text-white text-center'>{cart && cart.length}</span>
+            bg-blue-500 text-white text-center'>{cart && totalProducts}</span>
           </li>
         </ul>
       </nav>

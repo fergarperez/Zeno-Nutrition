@@ -1,41 +1,23 @@
 import NavIcon from "@/assets/icons/NavIcon";
 import NavIconReverse from "@/assets/icons/NavIconReverse";
-import { getCategories, getProducts } from "@/data/data";
+import { getCategories } from "@/data/data";
 import { useEffect, useRef, useState } from "react";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 export default function MenuItem({link}) {
   const nav = useRef(); const subNav = useRef();
   const [productos, setProductos] = useState([]);
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const router = useRouter();
-
-  let menuFilter = searchParams.get("menuFilter");
-    menuFilter = menuFilter ? menuFilter : "";
 
   useEffect(() => {
-    async function fetchData() {
-      if(menuFilter === "Nuevos Productos") {
-        const res = await getProducts();
-        setProductos(res)
-      } else if (menuFilter === "Productos mas Top") {
-        const res = await getProducts();
-        setProductos(res)
-      } else if (menuFilter === "Comprar por Categoria") {
+      async function fetchData() {
         const res = await getCategories();
         setProductos(res)
-      } else if (menuFilter === "Ofertas Especiales") {
-        const res = await getProducts();
-        setProductos(res)
       }
-    }
-    fetchData()
-  }, [menuFilter])
+      
+      fetchData()
+    }, [])
 
   //FIXME: fix this animation with framer motion
   function handleClick(e) {
-    const params = new URLSearchParams(searchParams);
     const elem = e.target;
 
     Array.from(nav.current.parentElement.children).forEach(li => {
@@ -43,15 +25,6 @@ export default function MenuItem({link}) {
       li.lastElementChild.classList.remove("active");
 
     });
-
-    const data = elem.textContent;
-      if(data) {
-        params.set("menuFilter", data);
-      } else {
-        params.delete("menuFilter");
-      }
-
-      router.replace(`${pathname}?${params.toString()}`)
     
     subNav.current.classList.toggle("active");
 
@@ -59,6 +32,7 @@ export default function MenuItem({link}) {
 
   // FIXME: Fix this, this should be an <a> tag 
   return (
+    link === "Comprar por Categoria" ?
     <li onClick={handleClick}
         ref={nav} key={link}
         className="flex w-full flex-col items-center h-full cursor-pointer mt-3">
@@ -73,17 +47,10 @@ export default function MenuItem({link}) {
         <ul className="w-full flex flex-col justify-start">
           {/* Va a ver que hacer un MenuSubItem para que cada uno tengo sus enlaces */}
           {
-            productos.length !== 0 && menuFilter !== "Comprar por Categoria" ? productos.map(prod => {
-              
-              return (
-                <li key={prod.id}>
-                  <a href={`/${prod.id}`}>{prod.nombre}</a>
-                </li>
-              )
-            }) : productos.map((productos) => {
+            productos.length !== 0 && productos.map((productos) => {
 
               const uniqueID = () => {
-                return '_' + Math.random().toString(36).substr(2, 9);
+                return '_' + Math.random().toString(36).substring(2, 9);
               };
               
               const id = uniqueID();
@@ -107,6 +74,14 @@ export default function MenuItem({link}) {
           }
         </ul>
       </section>
-    </li>
+    </li> : 
+
+
+    <a href={`/productos/${link.replace(" ","-")}`} className="flex w-full flex-col items-center h-full cursor-pointer mt-3">
+      <div className="flex justify-between items-center text-[18px] min-[480px]:text-xl w-full
+      border-b-2 border-[#8C8C87]">
+        <p className="h-full">{link}</p>
+      </div>
+    </a>
   )
 }
