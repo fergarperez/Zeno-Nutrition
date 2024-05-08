@@ -17,7 +17,6 @@ const zeyada = Zeyada({subsets: ['latin'], weight: '400'})
 export default function Navbar() {
   const navbar = useRef();
   const { cart } = useCart();
-  console.log(cart)
   const totalProducts = cart.reduce((sum, prod) => sum + prod.cantidad, 0);
 
   const {data: session} = useSession();

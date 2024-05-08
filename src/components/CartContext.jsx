@@ -36,6 +36,23 @@ export function CartProvider({children}) {
     setCart(newCart)
   }
 
+  function addManyToCart(product) {
+
+    const prodIndex = cart.findIndex(item => item.id === product.id);
+
+    if(prodIndex >= 0) {
+      const newCart = structuredClone(cart);
+      newCart[prodIndex].cantidad += product.cantidad;
+      return setCart(newCart);
+    }
+
+    const newCart = structuredClone(cart);
+    newCart.push({
+      ...product
+    });
+    setCart(newCart)
+  }
+
   function clearCart() {
     setCart([]);
   }
@@ -61,6 +78,7 @@ export function CartProvider({children}) {
     <CartContext.Provider value={{
       cart,
       addToCart,
+      addManyToCart,
       clearCart,
       removeItemFromCart,
       removeQuantityToItem
