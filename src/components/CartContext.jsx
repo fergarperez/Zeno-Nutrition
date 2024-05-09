@@ -1,5 +1,6 @@
 "use client"
 import { createContext, useEffect, useState } from "react";
+import AddToCart from "./AddToCart";
 
 export const CartContext = createContext();
 

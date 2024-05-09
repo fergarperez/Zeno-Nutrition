@@ -32,6 +32,10 @@ module.exports = {
         slideDown: {
           '0%': { transform: 'translateY(100%)' },
           '100%': { transform: 'translateY(0%)' },
+        }, 
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': {opacity: '1'}
         }
       },
       animation: {
@@ -39,7 +43,8 @@ module.exports = {
         "wiggle": "wiggle 0.4s 3",
         "slideRight": "slideRight 1s",
         "slideDown": "slideDown 1s",
-        "slideLeft": "slideLeft 1s"
+        "slideLeft": "slideLeft 1s",
+        "fadeIn": "fadeIn 1s"
       }
     },
   },

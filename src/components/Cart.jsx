@@ -10,8 +10,6 @@ export default function Cart() {
   const cartRef = useRef();
   const total = cart.reduce((sum, prod) => sum + +(prod.precio * prod.cantidad), 0);
 
-  console.log(cart)
-
   function handleClick() {
     if(cartRef.current.classList.value.includes("active")) {
       cartRef.current.classList.remove("active")

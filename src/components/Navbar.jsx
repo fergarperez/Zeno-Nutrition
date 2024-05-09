@@ -5,18 +5,21 @@ import MenuIcon from '@/assets/icons/menuIcon.svg'
 import SearchIcon from '@/assets/icons/SearchIcon';
 import UserIcon from '@/assets/icons/user-circle.svg';
 import CartIcon from '@/assets/icons/cart-icon.svg';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Menu from './Menu';
 import UserNavbar from './UserNavbar';
 import { useSession } from 'next-auth/react';
 import Cart from './Cart';
 import { useCart } from '@/hooks/useCart';
+import AddToCart from './AddToCart';
+import { useConfirm } from '@/hooks/useConfirm';
 
 const zeyada = Zeyada({subsets: ['latin'], weight: '400'})
 
 export default function Navbar() {
   const navbar = useRef();
   const { cart } = useCart();
+  const { isVisible } = useConfirm();
   const totalProducts = cart.reduce((sum, prod) => sum + prod.cantidad, 0);
 
   const {data: session} = useSession();
@@ -70,6 +73,9 @@ export default function Navbar() {
       <Menu />
       <UserNavbar />
       <Cart />
+      {
+        isVisible && <AddToCart />
+      }
     </header>
   )
 }
