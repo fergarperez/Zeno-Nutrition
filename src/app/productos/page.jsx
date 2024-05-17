@@ -7,7 +7,7 @@ export default async function Productos() {
   return (
       <main>
         <ProductosHeader productos={productos}/>
-        <section className="flex flex-col justify-between items-center">
+        <section className="grid place-items-center productos min-[450px]:max-w-[900px] min-[450px]:mx-auto">
           {
             productos.map(prod => {
               return (

@@ -11,9 +11,6 @@ body {
   margin: auto;
 }
 
-img, video {
-  max-width: none !important;
-}
 
 @media (min-width: 450px) {
   .productos {

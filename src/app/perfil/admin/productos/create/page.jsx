@@ -1,37 +1,17 @@
 "use client"
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { insertProduct } from "@/data/actions";
-import { useDropzone } from "react-dropzone";
 
 export default function FormCreateProduct() {
   const [image, setImage] = useState(null);
-  const onDrop = useCallback(acceptedFiles => {
 
-  }, []);
-  const {getRootProps, getInputProps, isDragActive} = useDropzone({onDrop})
 
   async function handleImageChange(e) {
     e.preventDefault();
     const file = e.target.files[0];
     const src = URL.createObjectURL(file);
     setImage(src);
-  }
-
-  function handleSaborChange(e) {
-    if(e.target.value) {
-      const div = document.createElement("div");
-      const p = document.createElement("p");
-      p.textContent = "Sabores"
-      const input = document.createElement("input");
-      input.type = "text";
-      input.name = "sabores";
-      input.className = "border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1";
-      input.onchange = handleSaborChange;
-      div.append(p);
-      div.append(input);
-      e.target.after(div)
-    }
   }
 
   return (
@@ -61,10 +41,10 @@ export default function FormCreateProduct() {
             className="m-3"/>
           }
         </div>
-        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
+        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full hidden">
           <div>
             <p>Sabor: </p>
-            <input type="text" name="sabores" onChange={handleSaborChange}
+            <input type="text" name="sabores" 
             className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
             disabled/>
           </div>

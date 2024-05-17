@@ -9,8 +9,15 @@ export default function UserNavbar() {
 
   function handleClick() {
     if(userNav.current.classList.value.includes("active")) {
-      userNav.current.classList.remove("active")
+      userNav.current.classList.remove("animate-slideRight")
+      userNav.current.classList.add("animate-slideOutRight")
     }
+
+    setTimeout(() => {
+      userNav.current.classList.remove("animate-slideOutRight")
+      userNav.current.classList.add("animate-slideRight")
+      userNav.current.classList.remove("active")
+    }, 1000)
   }
 
   return (
@@ -48,7 +55,7 @@ export default function UserNavbar() {
           }
           <button onClick={() => {signOut()}}
           className="mt-3 block bg-blue-600 text-white font-bold text-2xl
-          p-3 rounded-full">Cerrar Sesion</button>
+          p-3 rounded-full">Cerrar Sesión</button>
         </section>
       }
       

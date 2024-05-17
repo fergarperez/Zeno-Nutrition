@@ -16,7 +16,9 @@ export default function CarritoPage({user}) {
 
   if(status === "authenticated") {
     newTotal = total * 0.95;
+    newTotal = JSON.stringify(newTotal).replace(".", ",");
   }
+
 
   return (
     <section className="w-full p-4 min-[450px]:max-w-[900px] min-[450px]:mx-auto">
@@ -39,6 +41,12 @@ export default function CarritoPage({user}) {
             total + "€"
           }
           </div>
+          {
+            status !== "authenticated" &&
+            <p className="text-lg mt-3 font-semibold">
+              Puedes iniciar sesión para conseguir un 5% de descuento en tu compra
+            </p>
+          }
       </section>
       <h2 className="text-2xl font-semibold mt-7">Sus Datos</h2>
       <form action={createOrder} 

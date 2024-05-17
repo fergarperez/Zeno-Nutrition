@@ -25,9 +25,17 @@ module.exports = {
           '0%': { transform: 'translateX(100%)' },
           '100%': { transform: 'translateX(0%)' },
         },
+        slideOutRight: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(100%)' },
+        },
         slideLeft: {
           '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(0%)' },
+        },
+        slideOutLeft: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-100%)' },
         },
         slideDown: {
           '0%': { transform: 'translateY(100%)' },
@@ -41,10 +49,12 @@ module.exports = {
       animation: {
         "slideTop": "slideTop 1s",
         "wiggle": "wiggle 0.4s 3",
-        "slideRight": "slideRight 1s",
+        "slideRight": "slideRight 1s ease-out forwards",
+        "slideOutRight": "slideOutRight 1s ease-out forwards",
         "slideDown": "slideDown 1s",
-        "slideLeft": "slideLeft 1s",
-        "fadeIn": "fadeIn 1s"
+        "slideLeft": "slideLeft 1s ease-out forwards",
+        "slideOutLeft": "slideOutLeft 1s ease-out forwards",
+        "fadeIn": "fadeIn 1s",
       }
     },
   },

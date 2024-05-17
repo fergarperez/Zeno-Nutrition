@@ -9,9 +9,17 @@ export default function Menu() {
 
   function handleClick() {
     if(menuRef.current.classList.value.includes("active")) {
-      menuRef.current.classList.remove("active")
+      menuRef.current.classList.remove("animate-slideLeft")
+      menuRef.current.classList.add("animate-slideOutLeft")
     }
+
+    setTimeout(() => {
+      menuRef.current.classList.remove("animate-slideOutLeft")
+      menuRef.current.classList.add("animate-slideLeft")
+      menuRef.current.classList.remove("active")
+    }, 1000)
   }
+
 
   return (
     <section className="fixed bg-white w-full z-20 top-0 left-0 

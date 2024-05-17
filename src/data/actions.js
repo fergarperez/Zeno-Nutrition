@@ -234,7 +234,6 @@ emailBody += `
 <br>
 <p>Debes ingresar ${form.total}€ a esta cuenta: ES 3132 3133 4214 3131</p>`;
 
-// ! FIXME
 await sql`INSERT INTO pedidos (id, total, fecha, direccionenvio)
 VALUES (${id}, ${form.total}, ${date}, ${form.direction})`
 
@@ -251,7 +250,7 @@ cart.forEach(async (product) => {
 const res = await sql`SELECT * FROM usuarios WHERE name = 'admin'`;
 const admin = res.rows[0];
   
-  
+  // FIXME: Tengo que hacer uno para el cliente y otro distinto para el admin
   // ? Esto va bien, solo tengo que cambiar el from email y el to al cliente y admin
   /* await resend.emails.send({
     from: 'Zeno Nutrition <onboarding@resend.dev>',
@@ -261,7 +260,7 @@ const admin = res.rows[0];
   });
   */
   revalidatePath("/");
-  redirect("/")
+  redirect("/carrito/finalizada")
 }
 
 export async function updateUser(formData) {
@@ -276,7 +275,7 @@ export async function updateUser(formData) {
   await sql`
   UPDATE usuarios 
   SET name = ${form.name}, email = ${form.email}, dirección = ${form.direccion}, ciudad = ${form.ciudad}
-  WHERE name = ${form.name}
+  WHERE email = ${form.email}
   `;
 }
 

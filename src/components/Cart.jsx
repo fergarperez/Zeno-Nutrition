@@ -12,8 +12,15 @@ export default function Cart() {
 
   function handleClick() {
     if(cartRef.current.classList.value.includes("active")) {
-      cartRef.current.classList.remove("active")
+      cartRef.current.classList.remove("animate-slideRight")
+      cartRef.current.classList.add("animate-slideOutRight")
     }
+
+    setTimeout(() => {
+      cartRef.current.classList.remove("animate-slideOutRight")
+      cartRef.current.classList.add("animate-slideRight")
+      cartRef.current.classList.remove("active")
+    }, 1000)
   }
 
   return (
