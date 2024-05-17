@@ -30,7 +30,6 @@ export default function MenuItem({link}) {
 
   }
 
-  // FIXME: Fix this, this should be an <a> tag 
   return (
     link === "Comprar por Categoria" ?
     <li onClick={handleClick}
@@ -44,8 +43,8 @@ export default function MenuItem({link}) {
       </div>
       <section ref={subNav} 
       className="mt-3 nav-item hidden w-full h-full text-[18px] min-[480px]:text-xl flex-start">
+
         <ul className="w-full flex flex-col justify-start">
-          {/* Va a ver que hacer un MenuSubItem para que cada uno tengo sus enlaces */}
           {
             productos.length !== 0 && productos.map((productos) => {
 
@@ -77,7 +76,7 @@ export default function MenuItem({link}) {
     </li> : 
 
 
-    <a href={`/productos/${link.replace(" ","-")}`} className="flex w-full flex-col items-center h-full cursor-pointer mt-3">
+    <a href={`/productos/${link.replaceAll(" ","-")}`} className="flex w-full flex-col items-center h-full cursor-pointer mt-3">
       <div className="flex justify-between items-center text-[18px] min-[480px]:text-xl w-full
       border-b-2 border-[#8C8C87]">
         <p className="h-full">{link}</p>

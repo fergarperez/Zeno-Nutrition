@@ -151,6 +151,17 @@ export async function getProductsByCategory(category) {
   return newProducts;
 }
 
+export async function getProdcutsInOffer() {
+  const res = await sql`SELECT * FROM productos WHERE descuento IS NOT NULL`
+  const products = res.rows;
+  const newProductsPromises = products.map(async (prod) => {
+    const imagen = await getImageById(prod.id);
+    return {...prod, imagen}
+  })
+  const newProducts = await Promise.all(newProductsPromises);
+  return newProducts;
+}
+
 export async function deleteProduct(id) {
 
   const image = await getImageById(id)

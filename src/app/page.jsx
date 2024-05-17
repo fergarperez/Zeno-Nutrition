@@ -1,5 +1,5 @@
 import Carroussel from "@/components/Carroussel";
-import Producto from "@/components/Product";
+import MostPopularProducts from "@/components/MostPopularProducts";
 import { getProducts, getProductsBanner, insertUser } from "@/data/data";
 import { getServerSession } from "next-auth";
 import Link from "next/link"
@@ -11,6 +11,7 @@ export default async function Home() {
   if(session) {
     await insertUser(session.user)
   }
+
   const mostPopularProducts = await getProducts();
   const productosBanner = await getProductsBanner();
 
@@ -28,16 +29,7 @@ export default async function Home() {
 
       <section className="mt-5">
         <h2 className="text-2xl font-semibold p-3">Most Popular</h2>
-        <section className="flex overflow-x-auto w-full snap-mandatory snap-x
-        min-[450px]:grid min-[450px]:items-center min-[450px]:justify-items-center  
-        min-[450px]:overflow-hidden min-[450px]:text-sm
-        min-[450px]:gap-6 productos">
-          {mostPopularProducts.slice(0,5).map(prod => {
-            return <Producto
-            key={prod.id}
-            product={prod} />
-          })}
-        </section>
+        <MostPopularProducts mostPopularProducts={mostPopularProducts}/>
       </section>  
     </main>
   );

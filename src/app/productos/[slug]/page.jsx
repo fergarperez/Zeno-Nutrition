@@ -1,10 +1,10 @@
 import ProductosHeader from "@/components/ProductosHeader";
-import { getCategories, getProducts, getProductsByCategory } from "@/data/data";
+import { getCategories, getProdcutsInOffer, getProducts, getProductsByCategory } from "@/data/data";
 import Producto from "@/components/Product";
 
 export default async function Page({params}) {
   let slug = params.slug;
-  slug = slug.includes("-") ? slug.replace("-", " ") : slug;
+  slug = slug.includes("-") ? slug.replaceAll("-", " ") : slug;
   slug = slug.split("").map((char, i, slug) => {
     if(i === 0 || slug[i-1] === " " || char[i-1] === "") {
       return char.toUpperCase();
@@ -25,11 +25,9 @@ export default async function Page({params}) {
   // This piece of code, what does is depending in what the productos/[slug] is
   // we get different prodcuts
   const products = category ? await getProductsByCategory(category.categoria) :
-  slug === "Nuevos Productos" ? getNewestProducts() :
-  slug === "Productos Mas Top" ? getMostPopularProducts() :
-  slug === "Ofertas especiales" ? getProdcutsInOffer() : null;
-
-  
+  slug === "Nuevos Productos" ? await getProducts() :
+  slug === "Productos Mas Top" ? await getProducts() :
+  slug === "Ofertas especiales" ? await getProdcutsInOffer() : null;
 
   return (
     <main >
