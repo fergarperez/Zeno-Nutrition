@@ -4,7 +4,7 @@ import { sql } from "@vercel/postgres";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { v2 as cloudinary } from "cloudinary";
-import { getProductById } from "./data";
+import { getProductById, getUser } from "./data";
 import { Resend } from "resend"; 
 
 
@@ -277,5 +277,43 @@ export async function updateUser(formData) {
   SET name = ${form.name}, email = ${form.email}, dirección = ${form.direccion}, ciudad = ${form.ciudad}
   WHERE email = ${form.email}
   `;
+}
+
+export async function changePassword(formData) {
+  const bcrypt = require("bcrypt");
+
+  const form = {
+    name: formData.get("name"),
+    password: formData.get("password"),
+    newPassword: formData.get("newPassword"),
+  };
+
+  const user = await getUser(form.name);
+  
+  if(!user) {
+    return { 
+      error: "Usuario o contraseña incorrectos",
+      status: 401
+    }
+  }
+
+
+  if(bcrypt.compareSync(form.password, user.password)) {
+    bcrypt.hash(form.newPassword, 10).then(async function(hash) {
+      await sql`UPDATE usuarios 
+      SET password = ${hash}
+      WHERE id = ${user.id}`
+    })
+    return {
+      status: 200
+    }
+    redirect("/login")
+  } else {
+    return { 
+      error: "Usuario o contraseña incorrectos",
+      status: 401
+    }
+  } 
+
 }
 

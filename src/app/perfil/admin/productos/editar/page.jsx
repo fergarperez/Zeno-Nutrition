@@ -1,9 +1,8 @@
 "use client";
 import Image from "next/image";
 import { editarProducto } from "@/data/actions";
-import { useDropzone } from "react-dropzone";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { getProductById} from "@/data/data";
 
 export default function EditarProducto() {
@@ -25,11 +24,6 @@ export default function EditarProducto() {
   }, [id]);
 
   const [image, setImage] = useState(producto && producto.imagen.src);
-  const onDrop = useCallback(acceptedFiles => {
-
-  }, []);
-
-  const {getRootProps, getInputProps, isDragActive} = useDropzone({onDrop})
 
   async function handleImageChange(e) {
     e.preventDefault();

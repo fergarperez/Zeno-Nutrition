@@ -34,7 +34,8 @@ export default function Menu() {
         <MenuItem link="Nuevos Productos" />
         <MenuItem link="Productos mas Top"/>
         <MenuItem link="Comprar por Categoria"/>
-        <MenuItem link="Ofertas Especiales"/>
+        {/* <MenuItem link="Ofertas Especiales"/> 
+        Commenting this because I may not have time to implement this*/}
       </ul>
       <Button text="Ver todos" href="productos"/>
     </section>

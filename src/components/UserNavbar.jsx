@@ -1,6 +1,7 @@
 import { signOut, useSession } from "next-auth/react"
 import Image from "next/image"
 import XIcon from "@/assets/icons/x.svg"
+import UserImage from "@/assets/images/default-avatar-photo-placeholder-profile-picture-vector.jpg"
 import { useRef } from "react";
  
 export default function UserNavbar() {
@@ -41,7 +42,9 @@ export default function UserNavbar() {
         <section className="flex flex-col mt-6">
           <div className="flex justify-between items-center">
             <h2 className="text-2xl">Hola, {session.user.name} </h2>
-            <img src={session?.user?.image } alt="User Profile Image" 
+            <Image width={100} height={48}
+            src={session?.user?.name === "admin" ? UserImage 
+            : session?.user?.image} alt="User Profile Image" 
             className="rounded-full w-12"/>
           </div>
           <a href="/perfil" className="mt-3 block bg-blue-600 text-white font-bold text-2xl

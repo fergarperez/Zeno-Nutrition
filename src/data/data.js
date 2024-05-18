@@ -178,21 +178,20 @@ export async function deleteProduct(id) {
 export async function checkLogin(name, password) {
   const bcrypt = require("bcrypt");
 
-  const res = await sql`SELECT * FROM usuarios
-  WHERE name = ${name}`;
+  const user = await getUser(name);
 
-  if (res.rows.length === 0) {
+  if (!user) {
     console.log("User not found");
     return; // Or handle this case appropriately
   }
 
   //Cogemos la pass hasheada de la bd y vemos si coincide
-  const passwordDB = res.rows[0].password;
+  const passwordDB = user.password;
 
   // Checkeamos si ha ido bien y tiene respuesta y luego lo seteamos a la sesion
   if(bcrypt.compareSync(password, passwordDB)) {
     console.log("Coincide")
-    return {...res};
+    return {...user};
   } else {
     console.log("ERROR, la contraseña no coincide");
     return false;
@@ -207,7 +206,7 @@ export async function insertUser(user) {
   }
 }
 
-export async function getUser(user) {
-  const res = await sql`SELECT * FROM usuarios WHERE name = ${user.name}`
+export async function getUser(name) {
+  const res = await sql`SELECT * FROM usuarios WHERE name = ${name}`
   return res.rows[0];
 }

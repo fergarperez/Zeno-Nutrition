@@ -19,7 +19,7 @@
     filter = filter ? filter : "Productos";
 
     useEffect(() => {
-      async function fetchDataAndCloudinaryImages() {
+      async function fetchProducts() {
         if(filter === "Productos") {
           try {
             const prod = await getProducts();
@@ -30,7 +30,7 @@
         }
       }
 
-      fetchDataAndCloudinaryImages();
+      fetchProducts();
     }, [filter]);
 
     // Verificar que todos los productos tienen image, sino hacer un forced render

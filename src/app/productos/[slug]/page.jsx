@@ -1,6 +1,6 @@
 import ProductosHeader from "@/components/ProductosHeader";
 import { getCategories, getProdcutsInOffer, getProducts, getProductsByCategory } from "@/data/data";
-import Producto from "@/components/Product";
+import ProductV2 from "@/components/ProductV2";
 
 export default async function Page({params}) {
   let slug = params.slug;
@@ -21,9 +21,6 @@ export default async function Page({params}) {
     }
   });
 
-  // !FIXME, need to create this func in data.js
-  // This piece of code, what does is depending in what the productos/[slug] is
-  // we get different prodcuts
   const products = category ? await getProductsByCategory(category.categoria) :
   slug === "Nuevos Productos" ? await getProducts() :
   slug === "Productos Mas Top" ? await getProducts() :
@@ -39,7 +36,7 @@ export default async function Page({params}) {
           {
             products.map(prod => {
               return (
-                  <Producto
+                  <ProductV2
                   key={prod.id}
                   product={prod}/>
               )

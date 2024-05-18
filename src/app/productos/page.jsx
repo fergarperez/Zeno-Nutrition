@@ -1,4 +1,4 @@
-import Producto from "@/components/Product";
+import ProductV2 from "@/components/ProductV2";
 import ProductosHeader from "@/components/ProductosHeader";
 import { getProducts } from "@/data/data"
 
@@ -11,7 +11,7 @@ export default async function Productos() {
           {
             productos.map(prod => {
               return (
-                  <Producto
+                  <ProductV2
                   key={prod.id}
                   product={prod}/>
               )

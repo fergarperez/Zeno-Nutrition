@@ -23,7 +23,7 @@ export default function Producto({product}) {
       <Link href={`/${product.id}`}>
         <Image
         className="object-cover px-5 min-[450px]:object-contain min-[450px]:p-0
-        min-[450px]:w-full min-[450px]:h-[158px]  max-w-none"
+        min-[450px]:w-full min-[450px]:h-[158px] max-w-none"
         src={product.imagen.src}
         width={400}
         height={350}

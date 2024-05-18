@@ -50,10 +50,10 @@ export default function MostPopularProducts({mostPopularProducts}) {
             })}
 
           </section>
-          <ul className="flex justify-center items-center gap-2 mt-6 mb-12 min-[450px]:hidden">
+          <ul className="flex justify-center items-center gap-2 -mt-6 mb-12 min-[450px]:hidden">
           {
             mostPopularProducts.slice(0,5).map((prod, i) => {
-              return <li key={i} className={`w-6 h-6 bg-sky-400 rounded-full ${i === activeIndex ? "scale-125 border-2 border-blue-800" : ""}`}></li>
+              return <li key={i} className={`w-5 h-1 bg-[#A0BBF2] ${i === activeIndex ? "scale-125 bg-blue-800" : ""}`}></li>
             })
           }
         </ul>
