@@ -317,3 +317,56 @@ export async function changePassword(formData) {
 
 }
 
+export async function changeEmail(formData) {
+
+  const form = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    newEmail: formData.get("newEmail"),
+  };
+
+  const user = await getUser(form.name);
+  
+  if(!user) {
+    return { 
+      error: "Usuario o email incorrectos",
+      status: 401
+    }
+  }
+
+  
+  if(user.email === form.email) {
+
+    const emails = await sql`SELECT email FROM usuarios`;
+    const notEqual = emails.rows.find(email => { // esto nos devuelve si coincide con algún correo
+                                                // que ya ha sido guardado en la base de datos
+      if(email.email === form.newEmail) {
+        return email; 
+      }
+
+    });
+
+    // Aquí comprobamos la respuesta, y si ha coincidido devolvemos el error
+    if(typeof notEqual === "object" && notEqual !== undefined) {
+      return { 
+        error: "Este correo ya existe, porfavor use otro",
+        status: 401
+      };
+    }
+
+    await sql`UPDATE usuarios 
+    SET email = ${form.newEmail}
+    WHERE id = ${user.id}`
+
+    return {
+      status: 200
+    }
+  } else {
+    return { 
+      error: "Usuario o email incorrectos",
+      status: 401
+    }
+  }
+  
+}
+

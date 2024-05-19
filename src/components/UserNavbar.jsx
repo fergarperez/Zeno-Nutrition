@@ -33,7 +33,7 @@ export default function UserNavbar() {
       {
         !session ?
         <section className="mt-6">
-          <h1 className="text-2xl">No estas Loggeado</h1>
+          <h1 className="text-2xl">No estás Logueado</h1>
           <a href="/login" 
           className="mt-3 block bg-blue-600 text-white font-bold text-2xl
           p-3 rounded-full text-center">Iniciar Sesión</a>

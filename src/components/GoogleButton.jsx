@@ -15,7 +15,7 @@ export default function GoogleButton() {
     className="border-[1px] border-black w-full rounded-3xl py-3">
       <div className="flex justify-center items-center w-full gap-3">
         <Image src={GoogleIcon} alt="Google Icon" width={24} height={24}/>
-        <p className="font-medium">Sign in with Google</p>
+        <p className="font-medium">Inicia Sesión con Google</p>
       </div>
     </button>
   )

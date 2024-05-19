@@ -41,7 +41,7 @@ export default function CredentialsForm() {
         <input type="submit" value="Login"
         className="bg-[#D94A4A] p-3 w-full rounded-lg text-white font-bold" />  
       </form>
-      <p className="text-sm">Just for admin</p>
+      <p className="">Solo para Admins</p>
       <div className="flex justify-between items-center gap-6">
         <a href="/login/restaurar/password" className="text-blue-600">Cambiar contraseña</a>
         <a href="/login/restaurar/email" className="text-blue-600">Cambiar email</a>
