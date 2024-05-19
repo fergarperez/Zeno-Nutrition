@@ -31,7 +31,7 @@ export default function CredentialsForm() {
         placeholder="Usuario"
         required
         className="border-[#D9D9D9] border-2 p-3 w-full rounded-lg" />
-        <input type="password" name="password" placeholder="Password"
+        <input type="password" name="password" placeholder="Contraseña"
         required
         className="border-[#D9D9D9] border-2 p-3 w-full rounded-lg" />
         {
@@ -39,7 +39,8 @@ export default function CredentialsForm() {
           <p className="text-red-500">{error}</p>
         }
         <input type="submit" value="Login"
-        className="bg-[#D94A4A] p-3 w-full rounded-lg text-white font-bold" />  
+        className="bg-[#D94A4A] p-3 w-full rounded-lg text-white font-bold
+        cursor-pointer hover:bg-[#c04040] ease-in-out duration-300" />  
       </form>
       <p className="">Solo para Admins</p>
       <div className="flex justify-between items-center gap-6">

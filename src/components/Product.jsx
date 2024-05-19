@@ -18,7 +18,7 @@ export default function Producto({product}) {
 
   return (
     <section
-    className="flex flex-col justify-center items-center p-3 w-full snap-center
+    className="flex flex-col justify-center items-center p-3 w-full snap-center mb-12
     min-[450px]:max-w-64">
       <Link href={`/${product.id}`}>
         <Image
@@ -30,11 +30,12 @@ export default function Producto({product}) {
         alt={product.nombre}/>
       </Link>
       
-      <div className="flex justify-between items-center gap-6 w-full mt-6">
+      <div className="flex justify-between items-center gap-2 w-full mt-6
+      min-[450px]:flex-col min-[450px]:items-start">
         <Link href={`/${product.id}`} className="truncate">
           <p className="font-bold">{product.nombre}</p>
           <p className="text-black opacity-60 font-bold">{newCategory}</p>
-          <p className="opacity-75">{`${newPrice}€`}</p>
+          <p className="opacity-75 min-[450px]:text-base">{`${newPrice}€`}</p>
         </Link>
         <div>
           <button className="w-full flex justify-between items-center gap-3

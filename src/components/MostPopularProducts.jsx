@@ -12,7 +12,7 @@ export default function MostPopularProducts({mostPopularProducts}) {
   
     const scrollPosition = container.current.scrollLeft;
     const containerWidth = container.current.offsetWidth;
-    const productWidth = 400 / 1.1; // Assuming each product has a width of 400 pixels
+    const productWidth = 400 / 1.1; 
   
     let currentIndex;
   

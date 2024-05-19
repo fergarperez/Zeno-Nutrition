@@ -4,7 +4,7 @@ import { useConfirm } from "@/hooks/useConfirm";
 import Image from "next/image"
 import Link from "next/link"
 
-export default function ProductAdmin({ product }) {
+export default function ProductV2({ product }) {
   const { cart, addToCart, clearCart } = useCart();
   const { setIsVisible } = useConfirm();
 
@@ -18,25 +18,27 @@ export default function ProductAdmin({ product }) {
 
   return (
     <section 
-    className="flex flex-col justify-center items-center py-3 w-full ">
+    className="flex flex-col justify-center items-center p-3 w-full min-[450px]:max-w-52
+    truncate">
       <Link href={`/${product.id}`}>
         <Image
-        className="object-cover h-[300px] min-[450px]:h-[120px] min-[450px]:object-contain"
+        className="object-cover h-[300px] min-[450px]:h-[200px] min-[450px]:object-contain"
         src={product.imagen.src}
         width={370}
         height={270}
         alt={product.title}/>
       </Link>
       
-      <div className="flex justify-between items-center gap-2 w-full px-3 mt-6">
-        <Link href={`/${product.id}`} className="truncate">
+      <div className="flex justify-between items-center gap-2 w-full mt-6 min-[450px]:mt-0
+      min-[450px]:flex-col min-[450px]:items-start">
+        <Link href={`/${product.id}`} className="text-sm">
           <p className="font-bold">{product.nombre}</p>
           <p className="text-black opacity-60 font-bold">{newCategory}</p>
           <p className="opacity-75">{`${newPrice}€`}</p>
         </Link>
-        <div>
+        <div className="min-[450px]:w-full">
           <button className="w-full flex justify-between items-center gap-3
-          bg-[#A0BBF2] p-1 rounded-md font-bold hover:opacity-80"
+          bg-[#A0BBF2] p-1 rounded-md font-bold hover:opacity-80 min-[450px]:justify-center"
           onClick={() => {
               addToCart(product);
               setIsVisible(true);

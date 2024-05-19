@@ -30,9 +30,9 @@ export default async function Page({params}) {
     <main >
       <ProductosHeader productos={products} />
       <section className="flex flex-col justify-between items-center max-w-full
-      min-[450px]:grid min-[450px]:items-center min-[450px]:justify-items-center  
-      min-[450px]:text-sm min-[450px]:gap-6 productos
-      min-[450px]:max-w-[900px] min-[450px]:mx-auto">
+      min-[450px]:flex-row min-[450px]:items-center min-[450px]:justify-start  
+      min-[450px]:flex-wrap min-[450px]:text-sm min-[450px]:gap-6 productos
+      min-[450px]:max-w-[1200px] min-[450px]:mx-auto">
           {
             products.map(prod => {
               return (
