@@ -3,9 +3,11 @@
 import ArrowLeft from "@/assets/icons/ArrowLeft"
 
 export default function Page() {
-  if(typeof window !== undefined) {
-    localStorage.removeItem("cart")
-  }
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem("cart");
+    }
+  }, []);
 
   return (
     <main className="m-3">

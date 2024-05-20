@@ -12,7 +12,11 @@ export default function FormCreateProduct() {
   const {data: session} = useSession();
   const router = useRouter();
   
-  if(session?.user?.name !== "admin" || !session) router.back();
+  useEffect(() => {
+    if (!session || session.user?.name !== "admin") {
+      router.back();
+    }
+  }, [session, router]);
 
   async function handleImageChange(e) {
     e.preventDefault();

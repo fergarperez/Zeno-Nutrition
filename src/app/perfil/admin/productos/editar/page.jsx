@@ -11,7 +11,11 @@ export default function EditarProducto() {
   const {data: session} = useSession();
   const router = useRouter();
   
-  if(session?.user?.name !== "admin" || !session) router.back();
+  useEffect(() => {
+    if (!session || session.user?.name !== "admin") {
+      router.back();
+    }
+  }, [session, router]);
 
   const searchParams = useSearchParams();
   const id = searchParams.get("id"); // Recuperamos el parametro del id de la URL
