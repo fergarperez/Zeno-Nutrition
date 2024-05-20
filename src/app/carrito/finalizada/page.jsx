@@ -3,7 +3,9 @@
 import ArrowLeft from "@/assets/icons/ArrowLeft"
 
 export default function Page() {
-  localStorage.removeItem("cart")
+  if(typeof window !== undefined) {
+    localStorage.removeItem("cart")
+  }
 
   return (
     <main className="m-3">
