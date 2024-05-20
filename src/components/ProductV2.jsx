@@ -31,7 +31,7 @@ export default function ProductV2({ product }) {
       
       <div className="flex justify-between items-center gap-2 w-full mt-6 min-[450px]:mt-0
       min-[450px]:flex-col min-[450px]:items-start">
-        <Link href={`/${product.id}`} className="text-sm">
+        <Link href={`/${product.id}`} className="text-base min-[450px]:text-sm">
           <p className="font-bold">{product.nombre}</p>
           <p className="text-black opacity-60 font-bold">{newCategory}</p>
           <p className="opacity-75">{`${newPrice}€`}</p>

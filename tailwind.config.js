@@ -47,7 +47,7 @@ module.exports = {
         }
       },
       animation: {
-        "slideTop": "slideTop 1s",
+        "slideTop": "slideTop 1s ease-out forwards",
         "wiggle": "wiggle 0.4s 3",
         "slideRight": "slideRight 1s ease-out forwards",
         "slideOutRight": "slideOutRight 1s ease-out forwards",

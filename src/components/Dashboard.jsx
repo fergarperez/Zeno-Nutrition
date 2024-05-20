@@ -59,7 +59,7 @@
     }
 
     return (
-        <main className="min-[450px]:max-w-[1100px] min-[450px]:mx-auto">
+        <main className="min-[450px]:max-w-[1200px] min-[450px]:mx-auto">
           <nav>
             <ul className="flex justify-around items-center p-3
             font-semibold text-base">

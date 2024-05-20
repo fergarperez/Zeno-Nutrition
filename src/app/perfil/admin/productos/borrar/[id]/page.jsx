@@ -1,6 +1,12 @@
 import { deleteProduct } from "@/data/data";
 
 export default async function Page({params}) {
+  const session = await getServerSession();
+
+  if(session?.user?.name !== "admin" || !session) {
+    redirect("/")
+  }
+  
   let id = params.id;
   await deleteProduct(id)
 

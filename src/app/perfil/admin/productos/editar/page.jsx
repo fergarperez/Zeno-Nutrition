@@ -1,11 +1,18 @@
 "use client";
 import Image from "next/image";
 import { editarProducto } from "@/data/actions";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect, Suspense } from "react";
 import { getProductById} from "@/data/data";
+import { useSession } from "next-auth/react";
+import RouterBack from "@/components/RouterBack";
 
 export default function EditarProducto() {
+  const {data: session} = useSession();
+  const router = useRouter();
+  
+  if(session?.user?.name !== "admin" || !session) router.back();
+
   const searchParams = useSearchParams();
   const id = searchParams.get("id"); // Recuperamos el parametro del id de la URL
   const [producto, setProducto] = useState(null);
@@ -51,12 +58,13 @@ export default function EditarProducto() {
   return (
     <Suspense fallback={<div>Loading ...</div>}>
       <main className="m-3 min-[450px]:max-w-[600px] min-[450px]:mx-auto">
-      <h1 className="font-semibold text-3xl mb-6">
-        <p className="mb-3">Editando el Producto </p>
-        <p>{producto && producto.nombre}</p>
-      </h1>
-      <form action={editarProducto}
-      className="flex flex-col justify-center items-center gap-6">
+        <RouterBack />
+        <h1 className="font-semibold text-3xl mb-6">
+          <p className="mb-3">Editando el Producto </p>
+          <p>{producto && producto.nombre}</p>
+        </h1>
+        <form action={editarProducto}
+        className="flex flex-col justify-center items-center gap-6">
         <input type="number" defaultValue={id} required name="id"
         className="hidden"/>
         <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">

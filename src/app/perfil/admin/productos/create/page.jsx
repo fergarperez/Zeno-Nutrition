@@ -2,10 +2,17 @@
 import { useState } from "react";
 import Image from "next/image";
 import { insertProduct } from "@/data/actions";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import RouterBack from "@/components/RouterBack";
 
 export default function FormCreateProduct() {
   const [image, setImage] = useState(null);
 
+  const {data: session} = useSession();
+  const router = useRouter();
+  
+  if(session?.user?.name !== "admin" || !session) router.back();
 
   async function handleImageChange(e) {
     e.preventDefault();
@@ -16,6 +23,7 @@ export default function FormCreateProduct() {
 
   return (
     <main className="m-3 min-[450px]:max-w-[600px] min-[450px]:mx-auto">
+      <RouterBack />
       <h1 className="font-semibold text-3xl mb-6">Crea un Producto</h1>
       <form action={insertProduct}
       className="flex flex-col justify-center items-center gap-6">
