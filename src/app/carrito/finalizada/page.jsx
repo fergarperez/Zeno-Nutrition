@@ -1,6 +1,7 @@
 "use client"
 
 import ArrowLeft from "@/assets/icons/ArrowLeft"
+import { useEffect } from "react";
 
 export default function Page() {
   useEffect(() => {
