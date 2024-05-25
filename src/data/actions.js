@@ -285,19 +285,19 @@ let emailBodyAdmin = `<h1>Pedido ${id}</h1>
       <td>${form.total}€</td>
     </tr>
     </table>`;
-  
-  await resend.emails.send({
-    from: 'Zeno Nutrition <onboarding@resend.dev>',
-    to: `${form.email}`,
-    subject: `Pedido Zeno Nutrition ${id}`,
-    html: emailBody,
-  });
 
   await resend.emails.send({
     from: 'Zeno Nutrition <onboarding@resend.dev>',
     to: `${admin.email}`,
     subject: `Pedido Zeno Nutrition ${id}`,
     html: emailBodyAdmin,
+  });
+
+  await resend.emails.send({
+    from: 'Zeno Nutrition <onboarding@resend.dev>',
+    to: `${form.email}`,
+    subject: `Pedido Zeno Nutrition ${id}`,
+    html: emailBody,
   });
   
   revalidatePath("/");
