@@ -297,7 +297,7 @@ let emailBodyAdmin = `<h1>Pedido ${id}</h1>
     from: 'Zeno Nutrition <onboarding@resend.dev>',
     to: `${admin.email}`,
     subject: `Pedido Zeno Nutrition ${id}`,
-    html: emailBody,
+    html: emailBodyAdmin,
   });
   
   revalidatePath("/");
