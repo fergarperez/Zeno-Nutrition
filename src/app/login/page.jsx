@@ -21,7 +21,7 @@ export default function Login() {
       <hr className="bg-[#8C8C87] border-[1px] w-full"/>
       <div className="flex flex-col
       min-[450px]:flex-row w-full gap-6">
-        <GithubButton />
+        {/* <GithubButton /> */}
         <GoogleButton />
       </div>
     </div>
