@@ -8,7 +8,7 @@ export default async function Page() {
   if(!session) {
     redirect("/");
   }
-  const user = await getUser(session.user)
+  const user = await getUser(session?.user?.name)
   
   return (
 

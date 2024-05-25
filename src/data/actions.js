@@ -196,43 +196,43 @@ export async function createOrder(formData) {
   const cart = JSON.parse(form.cart);
 
   let emailBody = `<h1>Pedido ${id}</h1>
-<p>Estimado/a ${form.name},</p>
-<p>Tu pedido ${id} ha sido aceptado.</p>
-<p>Aquí tienes un resumen de tu pedido y los detalles de entrega:</p>
-<ul>
-  <li><strong>Nombre:</strong> ${form.name}</li>
-  <li><strong>Email:</strong> ${form.email}</li>
-  <li><strong>Ciudad:</strong> ${form.city}</li>
-  <li><strong>Dirección:</strong> ${form.direction}</li>
-</ul>
-<p>Detalle del pedido:</p>
-<table border="1">
-  <tr>
-    <th>Producto</th>
-    <th>Precio unitario</th>
-    <th>Cantidad</th>
-    <th>Total</th>
-  </tr>`;
+    <p>Estimado/a ${form.name},</p>
+    <p>Tu pedido ${id} ha sido aceptado.</p>
+    <p>Aquí tienes un resumen de tu pedido y los detalles de entrega:</p>
+    <ul>
+      <li><strong>Nombre:</strong> ${form.name}</li>
+      <li><strong>Email:</strong> ${form.email}</li>
+      <li><strong>Ciudad:</strong> ${form.city}</li>
+      <li><strong>Dirección:</strong> ${form.direction}</li>
+    </ul>
+    <p>Detalle del pedido:</p>
+    <table border="1">
+    <tr>
+      <th>Producto</th>
+      <th>Precio unitario</th>
+      <th>Cantidad</th>
+      <th>Total</th>
+    </tr>`;
 
-cart.forEach((item) => {
-  const itemTotal = item.precio * item.cantidad;
+  cart.forEach((item) => {
+    const itemTotal = item.precio * item.cantidad;
+    emailBody += `
+    <tr>
+      <td>${item.nombre}</td>
+      <td>${item.precio}€</td>
+      <td>${item.cantidad}</td>
+      <td>${itemTotal}€</td>
+    </tr>`;
+  });
+
   emailBody += `
-  <tr>
-    <td>${item.nombre}</td>
-    <td>${item.precio}€</td>
-    <td>${item.cantidad}</td>
-    <td>${itemTotal}€</td>
-  </tr>`;
-});
-
-emailBody += `
-<tr>
-  <td colspan="3"><strong>Total:</strong></td>
-  <td>${form.total}€</td>
-</tr>
-</table>
-<br>
-<p>Debes ingresar ${form.total}€ a esta cuenta: ES 3132 3133 4214 3131</p>`;
+    <tr>
+      <td colspan="3"><strong>Total:</strong></td>
+      <td>${form.total}€</td>
+    </tr>
+    </table>
+    <br>
+    <p>Debes ingresar ${form.total}€ a esta cuenta: ES 3132 3133 4214 3131</p>`;
 
 await sql`INSERT INTO pedidos (id, total, fecha, direccionenvio)
 VALUES (${id}, ${form.total}, ${date}, ${form.direction})`
@@ -241,24 +241,65 @@ cart.forEach(async (product) => {
     await sql`INSERT INTO pedidos_productos(id_pedidos, id_producto, cantidad)
     VALUES (${id}, ${product.id}, ${product.cantidad})`;
 
+    // Aqui hay que restar la cantidad al stock
     await sql`UPDATE productos
-             set stock = ${product.stock}
+             set stock = ${product.stock - product.cantidad}
              where id = ${product.id}`
   })
 
 
 const res = await sql`SELECT * FROM usuarios WHERE name = 'admin'`;
 const admin = res.rows[0];
+
+let emailBodyAdmin = `<h1>Pedido ${id}</h1>
+    <p>Aquí tienes un resumen del pedido y los detalles de la entrega:</p>
+    <ul>
+      <li><strong>Nombre:</strong> ${form.name}</li>
+      <li><strong>Email:</strong> ${form.email}</li>
+      <li><strong>Ciudad:</strong> ${form.city}</li>
+      <li><strong>Dirección:</strong> ${form.direction}</li>
+    </ul>
+    <p>Detalle del pedido:</p>
+    <table border="1">
+    <tr>
+      <th>Producto</th>
+      <th>Precio unitario</th>
+      <th>Cantidad</th>
+      <th>Total</th>
+    </tr>`;
+
+  cart.forEach((item) => {
+    const itemTotal = item.precio * item.cantidad;
+    emailBodyAdmin += `
+    <tr>
+      <td>${item.nombre}</td>
+      <td>${item.precio}€</td>
+      <td>${item.cantidad}</td>
+      <td>${itemTotal}€</td>
+    </tr>`;
+  });
+
+  emailBodyAdmin += `
+    <tr>
+      <td colspan="3"><strong>Total:</strong></td>
+      <td>${form.total}€</td>
+    </tr>
+    </table>`;
   
-  // FIXME: Tengo que hacer uno para el cliente y otro distinto para el admin
-  // ? Esto va bien, solo tengo que cambiar el from email y el to al cliente y admin
-  /* await resend.emails.send({
+  await resend.emails.send({
     from: 'Zeno Nutrition <onboarding@resend.dev>',
-    to: [`${form.email}`, `${admin.email}`],
+    to: `${form.email}`,
     subject: `Pedido Zeno Nutrition ${id}`,
     html: emailBody,
   });
-  */
+
+  await resend.emails.send({
+    from: 'Zeno Nutrition <onboarding@resend.dev>',
+    to: `${admin.email}`,
+    subject: `Pedido Zeno Nutrition ${id}`,
+    html: emailBody,
+  });
+  
   revalidatePath("/");
   redirect("/carrito/finalizada")
 }

@@ -4,6 +4,7 @@ import { useCart } from "@/hooks/useCart";
 import { createOrder } from "@/data/actions";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import RouterBack from "@/components/RouterBack";
 
 
 export default function CarritoPage({user}) {
@@ -22,6 +23,7 @@ export default function CarritoPage({user}) {
 
   return (
     <section className="w-full p-4 min-[450px]:max-w-[900px] min-[450px]:mx-auto">
+      <RouterBack />
       <h1 className="text-3xl font-semibold min-[450px]:mt-12
       min-[450px]:text-4xl">Compra</h1>
       <section className="">
