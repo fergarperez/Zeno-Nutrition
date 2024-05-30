@@ -43,6 +43,19 @@ export default function EditarProducto() {
     setImage(src);
   }
 
+  async function handlSubmit(e) {
+    e.preventDefault();
+    console.log("Hola")
+
+    // Get the form element from the event
+    const form = e.target;
+
+    // Create a FormData object from the form
+    const formData = new FormData(form);
+
+    await editarProducto(formData)
+  }
+
   return (
       <main className="m-3 min-[450px]:max-w-[600px] min-[450px]:mx-auto">
         <RouterBack />
@@ -50,10 +63,9 @@ export default function EditarProducto() {
           <p className="mb-3">Editando el Producto </p>
           <p>{producto && producto?.nombre}</p>
         </h1>
-        <form action={editarProducto}
+        <form onSubmit={handlSubmit}
         className="flex flex-col justify-center items-center gap-6">
-          <input type="number" defaultValue={id} required name="id"
-          className="hidden"/>
+          <input type="hidden" defaultValue={id} required name="id"/>
           <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
             <p>Nombre: </p>
             <input type="text" required name="nombre"

@@ -1,4 +1,5 @@
 import { deleteProduct } from "@/data/data";
+import { getServerSession } from "next-auth";
 
 export default async function Page({params}) {
   const session = await getServerSession();
