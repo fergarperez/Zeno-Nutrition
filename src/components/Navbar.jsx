@@ -46,7 +46,7 @@ export default function Navbar() {
           <a href="/" className={`${zeyada.className} text-3xl pt-3`}>Zeno Nutrition</a>
         </div>
         <ul className="flex justify-between items-center gap-4">
-          <li><SearchIcon /></li>
+          <li>{/*<SearchIcon /> This functionality is not implemented*/}</li>
           <li> {/* Este li es el icono del usuario */}
               {
                 !session ? 
