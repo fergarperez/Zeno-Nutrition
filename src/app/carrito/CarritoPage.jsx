@@ -17,7 +17,8 @@ export default function CarritoPage({user}) {
 
   if(status === "authenticated") {
     newTotal = total * 0.95;
-    newTotal = JSON.stringify(newTotal).replace(".", ",");
+    newTotal = newTotal.toFixed(2);
+    newTotal = +newTotal;
   }
 
 
