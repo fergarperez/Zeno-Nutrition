@@ -34,7 +34,7 @@ export default function EditarProducto() {
     fetchProductAndCloudinaryImages();
   }, [id]);
 
-  const [image, setImage] = useState(producto && producto.imagen.src);
+  const [image, setImage] = useState(producto && producto?.imagen?.src);
 
   async function handleImageChange(e) {
     e.preventDefault();
@@ -43,87 +43,63 @@ export default function EditarProducto() {
     setImage(src);
   }
 
-  function handleSaborChange(e) {
-    if(e.target.value) {
-      const div = document.createElement("div");
-      const p = document.createElement("p");
-      p.textContent = "Sabores"
-      const input = document.createElement("input");
-      input.type = "text";
-      input.name = "sabores";
-      input.className = "border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1";
-      input.onchange = handleSaborChange;
-      div.append(p);
-      div.append(input);
-      e.target.after(div)
-    }
-  }
-
   return (
       <main className="m-3 min-[450px]:max-w-[600px] min-[450px]:mx-auto">
         <RouterBack />
         <h1 className="font-semibold text-3xl mb-6">
           <p className="mb-3">Editando el Producto </p>
-          <p>{producto && producto.nombre}</p>
+          <p>{producto && producto?.nombre}</p>
         </h1>
         <form action={editarProducto}
         className="flex flex-col justify-center items-center gap-6">
-        <input type="number" defaultValue={id} required name="id"
-        className="hidden"/>
-        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
-          <p>Nombre: </p>
-          <input type="text" required name="nombre"
-          className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
-          defaultValue={producto && producto.nombre}/>
-        </div>
-        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
-          <p>Categoría: </p>
-          <input type="text" required name="category"
-          className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
-          defaultValue={producto && producto.categoria}/>
-        </div>
-        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
-          <p>Imagen: </p>
-          <input type="file" name="imagen" accept="image/*"
-          className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
-          onChange={handleImageChange} defaultValue={producto && producto.imagen.file_name}/>
-          {
-            image && 
-            <Image src={image} width={200}
-            height={200} objectFit="contain" alt="Product Image Uploaded"
-            className="m-3"/>
-          }
-        </div>
-        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
-          <div>
-            <p>Sabor: </p>
-            <input type="text" name="sabores" onChange={handleSaborChange}
+          <input type="number" defaultValue={id} required name="id"
+          className="hidden"/>
+          <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
+            <p>Nombre: </p>
+            <input type="text" required name="nombre"
             className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
-            disabled/>
+            defaultValue={producto && producto?.nombre}/>
           </div>
-        </div>
-        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
-          <p>Stock: </p>
-          <input type="number" required name="stock"
-          className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
-          defaultValue={producto && producto.stock}/>
-        </div>
-        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
-          <p>Descripción: </p>
-          <textarea required name="descripcion" rows={6}
-          className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
-          defaultValue={producto && producto.descripcion}/>
-        </div>
-        <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
-          <p>Precio: </p>
-          <input type="number" required name="precio"
-          className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
-          defaultValue={producto && producto.precio}/>
-        </div>
-        <input type="submit" value="Editar Producto" 
-        className="mt-3 block bg-blue-600 text-white font-normal text-xl
-        p-3 rounded-full text-center w-full"/>
-      </form>
-     </main> 
+          <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
+            <p>Categoría: </p>
+            <input type="text" required name="category"
+            className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
+            defaultValue={producto && producto?.categoria}/>
+          </div>
+          <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
+            <p>Imagen: </p>
+            <input type="file" name="imagen" accept="image/*"
+            className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
+            onChange={handleImageChange} defaultValue={producto && producto?.imagen?.file_name}/>
+            {
+              image && 
+              <Image src={image} width={200}
+              height={200} objectFit="contain" alt="Product Image Uploaded"
+              className="m-3"/>
+            }
+          </div>
+          <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
+            <p>Stock: </p>
+            <input type="number" required name="stock"
+            className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
+            defaultValue={producto && producto?.stock}/>
+          </div>
+          <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
+            <p>Descripción: </p>
+            <textarea required name="descripcion" rows={6}
+            className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
+            defaultValue={producto && producto?.descripcion}/>
+          </div>
+          <div className="border-2 border-[#D9D9D9] p-2 rounded-md w-full">
+            <p>Precio: </p>
+            <input type="number" required name="precio"
+            className="border-2 border-[#D9D9D9] rounded-md w-full mt-4 p-1"
+            defaultValue={producto && producto?.precio}/>
+          </div>
+          <input type="submit" value="Editar Producto" 
+          className="mt-3 block bg-blue-600 text-white font-normal text-xl
+          p-3 rounded-full text-center w-full"/>
+        </form>
+      </main> 
   )
 }

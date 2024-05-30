@@ -100,6 +100,7 @@ async function createFlavour(name ,flavour) {
 }
 
 export async function editarProducto(formData) {
+  console.log("he")
 
   const sabores = formData.getAll("sabores");
 
@@ -114,6 +115,7 @@ export async function editarProducto(formData) {
     price: formData.get("precio")
   };
 
+  console.log(form)
   const file = form.image;
 
 
@@ -124,6 +126,7 @@ export async function editarProducto(formData) {
   `;
   
   const product = await getProductById(form.id)
+  console.log(product)
 
   await updateImage(file, product.imagen.public_id, form.id)
   if(sabores) {
