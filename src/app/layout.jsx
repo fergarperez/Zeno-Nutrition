@@ -14,7 +14,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es">
-      <body className="w-full">
+      <body className="w-full text-black">
         <Providers>
           <CartProvider>
             <ConfirmProvider>

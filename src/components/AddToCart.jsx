@@ -1,6 +1,6 @@
 export default function AddToCart() {
   return (
-    <article className="absolute top-full mt-3 z-50 left-1/2 -translate-x-1/2
+    <article className="absolute top-full mt-3 z-[999] left-1/2 -translate-x-1/2
     border-[3px] border-green-500 bg-emerald-400 p-2 rounded-xl w-5/6
     flex justify-between items-center animate-fadeIn min-[450px]:max-w-[350px]">
       <p className="text-xl font-bold">Se ha añadido el producto</p>

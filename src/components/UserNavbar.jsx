@@ -35,11 +35,10 @@ export default function UserNavbar() {
         <section className="mt-6">
           <h1 className="text-2xl">No estás Logueado</h1>
           <a href="/login" 
-          className="mt-3 block bg-blue-600 text-white font-bold text-2xl
-          p-3 rounded-full text-center">Iniciar Sesión</a>
+          className="btn text-lg w-full mt-3">Iniciar Sesión</a>
         </section>
         :
-        <section className="flex flex-col mt-6">
+        <section className="flex flex-col mt-6 gap-2">
           <div className="flex justify-between items-center">
             <h2 className="text-2xl">Hola, {session.user.name} </h2>
             <Image width={100} height={48}
@@ -47,18 +46,15 @@ export default function UserNavbar() {
             : session?.user?.image} alt="User Profile Image" 
             className="rounded-full w-12"/>
           </div>
-          <a href="/perfil" className="mt-3 block bg-blue-600 text-white font-bold text-2xl
-          p-3 rounded-full text-center">Configura tu perfil</a>
+          <a href="/perfil" className="btn text-lg">Configura tu perfil</a>
           {
             session.user.name === "admin" &&
-            <a href="/perfil/admin" className="mt-3 block bg-blue-600 text-white font-bold text-2xl
-            p-3 rounded-full text-center">
+            <a href="/perfil/admin" className="btn text-lg">
               Ir al control del admin
             </a>
           }
           <button onClick={() => {signOut()}}
-          className="mt-3 block bg-blue-600 text-white font-bold text-2xl
-          p-3 rounded-full">Cerrar Sesión</button>
+          className="btn text-lg">Cerrar Sesión</button>
         </section>
       }
       

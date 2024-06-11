@@ -13,6 +13,8 @@ import Cart from './Cart';
 import { useCart } from '@/hooks/useCart';
 import AddToCart from './AddToCart';
 import { useConfirm } from '@/hooks/useConfirm';
+import ThemeToggle from './ToogleTheme';
+import SearchBar from './SearchBar';
 
 const zeyada = Zeyada({subsets: ['latin'], weight: '400'})
 
@@ -43,10 +45,15 @@ export default function Navbar() {
         <div className="flex justify-between items-center gap-5">
           <Image className='cursor-pointer' src={MenuIcon} alt='Menu Navbar Icon'
           onClick={handleMenuClick}/>
-          <a href="/" className={`${zeyada.className} text-3xl pt-3`}>Zeno Nutrition</a>
+          <a href="/" className={`${zeyada.className} text-3xl pt-3 text-black`}>Zeno Nutrition</a>
         </div>
-        <ul className="flex justify-between items-center gap-4">
-          <li>{/*<SearchIcon /> This functionality is not implemented*/}</li>
+        <ul className="flex justify-between items-center gap-3">
+          <li onClick={() => {
+            document.getElementById('my_modal_3').showModal()
+          }}>
+            <SearchIcon />
+            <SearchBar />
+          </li>
           <li> {/* Este li es el icono del usuario */}
               {
                 !session ? 

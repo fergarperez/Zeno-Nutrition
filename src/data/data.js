@@ -125,6 +125,17 @@ export async function getProducts() {
   return newProducts;
 }
 
+export async function getProductsByInput(query) {
+  const res = await sql`SELECT * FROM productos WHERE nombre ILIKE ${'%' + query + '%'}`;
+  const products = res.rows;
+  const newProductsPromises = products.map(async (prod) => {
+    const imagen = await getImageById(prod.id);
+    return {...prod, imagen}
+  })
+  const newProducts = await Promise.all(newProductsPromises);
+  return newProducts;
+}
+
 export async function getProductById(id) {
   const res = await sql`SELECT * FROM productos WHERE id = ${id}`
   const product = res.rows;

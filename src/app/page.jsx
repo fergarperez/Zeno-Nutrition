@@ -18,15 +18,12 @@ export default async function Home() {
 
   return (
     <main>
-      {/*
       <Link href={"/productos/promociones"}
       className="block w-full bg-black text-white
       text-base py-3 text-center font-semibold
       sm:text-xl ">Hasta <span className="text-[#FFFF00]">50 % </span> 
       de descuento en estos productos
       </Link>
-
-      This is not implemented*/}
 
       <Carroussel productosBanner={productosBanner}/>
 

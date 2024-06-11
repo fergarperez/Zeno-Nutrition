@@ -48,7 +48,7 @@ export default function Cart() {
         <div>
           <p className="text-xl">Tu cesta está vacía</p>
           <p className="text-xl mt-6">Ve a ver nuestros productos más recientes</p>
-          <Button text={"Novedades"} href={"productos"}/>
+          <a href="/productos" className="btn w-full text-lg mt-3">Novedades</a>
         </div>
         }
         </ul>
@@ -60,20 +60,19 @@ export default function Cart() {
           <p className="text-2xl mt-3 text-end font-[500] ">Total: {total + "€"}</p>
         </section>
       }
-      <div className="flex justify-between items-center gap-3">
-        <button className="w-full rounded-3xl bg-black mt-7
-        bg-opacity-70 text-white py-3 font-bold text-[18px]"
-        onClick={() => clearCart()}>Vaciar Carrito</button>
-
       {
         cart?.length !== 0 &&
+      <div className="flex justify-between items-center gap-3 mt-3 w-full">
+        <button className="btn text-lg"
+        onClick={() => clearCart()}>Vaciar Carrito</button>
+
+      
         <a href="/carrito"
-        className="w-full rounded-3xl bg-black mt-7
-        bg-opacity-70 text-white py-3 font-bold text-[18px] text-center">
+        className="btn text-lg">
           Finalizar compra
         </a>
-      }
       </div>
+      }
     </section>
   )
 }
