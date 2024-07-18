@@ -6,7 +6,7 @@ import { ConfirmProvider } from "@/components/ConfirmContext";
 
 export const metadata = {
   title: "Zeno Nutrtion",
-  description: "Description",
+  description: "Página web, destinada a la venta de productos alimenticios, suplementos y nutrición deportiva",
   author: "Fernando Garfella Perez"
 };
 
@@ -14,6 +14,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es">
+      <head><script defer src="https://cloud.umami.is/script.js" data-website-id="fdad79f9-301f-4d2c-a6f8-bae5f6c6a3bb"></script></head>
       <body className="w-full text-black">
         <Providers>
           <CartProvider>
