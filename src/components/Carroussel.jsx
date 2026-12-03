@@ -45,7 +45,7 @@ export default function Carroussel({productosBanner}) {
   return (
     <section ref={carroussel}
     className="relative w-full">
-      <h2 className="text-2xl font-semibold p-3 absolute">Nuestras Novedades</h2>
+      <h2 className="text-2xl font-bold p-3 absolute drop-shadow-sm">Nuestras Novedades</h2>
       <Image className="absolute z-10 top-[50%] translate-y-[-50%] h-full"
       src={ArrowLeft} alt="Arrow Left Icon" onClick={handleLeftClick}/>
       <Image className="w-full -z-10 min-[450px]:max-h-96 min-[600px]:max-h-[470px] 

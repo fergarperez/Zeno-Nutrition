@@ -11,6 +11,20 @@ body {
   margin: auto;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #A0BBF2;
+  color: #111;
+}
+
+:focus-visible {
+  outline: 2px solid #3b6fd8;
+  outline-offset: 2px;
+}
+
 
 @media (min-width: 450px) {
   .productos {

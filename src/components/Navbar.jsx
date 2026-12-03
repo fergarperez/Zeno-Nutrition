@@ -40,8 +40,8 @@ export default function Navbar() {
   }
 
   return (
-    <header className='shadow-lg sticky top-0 z-50 bg-white'>
-      <nav className=' flex justify-between items-center mx-4' ref={navbar}>
+    <header className='shadow-sm border-b border-neutral-200 sticky top-0 z-50 bg-white/90 backdrop-blur'>
+      <nav className='flex justify-between items-center mx-4 py-1' ref={navbar}>
         <div className="flex justify-between items-center gap-5">
           <Image className='cursor-pointer' src={MenuIcon} alt='Menu Navbar Icon'
           onClick={handleMenuClick}/>
@@ -72,8 +72,12 @@ export default function Navbar() {
             <Image src={CartIcon} alt='Cart Navbar Icon' width={24} height={24}
             onClick={handleCartClick}
             className='cursor-pointer'/>
-            <span className='absolute h-full z-10 -right-3 rounded-full w-full
-            bg-blue-500 text-white text-center'>{cart && totalProducts}</span>
+            {totalProducts > 0 && (
+              <span className='absolute -top-2 -right-3 z-10 min-w-5 h-5 px-1 rounded-full
+              bg-blue-600 text-white text-xs font-semibold flex items-center justify-center'>
+                {totalProducts}
+              </span>
+            )}
           </li>
         </ul>
       </nav>

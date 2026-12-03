@@ -18,15 +18,16 @@ export default function ProductV2({ product }) {
 
   return (
     <section 
-    className="flex flex-col justify-center items-center p-3 w-full min-[450px]:max-w-52
-    truncate">
+    className="flex flex-col justify-center items-center p-4 w-full min-[450px]:max-w-52
+    bg-white rounded-2xl border border-neutral-200 shadow-sm transition
+    hover:shadow-lg hover:-translate-y-1 truncate">
       <Link href={`/${product.id}`}>
         <Image
         className="object-cover h-[300px] min-[450px]:h-[200px] min-[450px]:object-contain"
         src={product.imagen.src}
         width={370}
         height={270}
-        alt={product.title}/>
+        alt={product.nombre}/>
       </Link>
       
       <div className="flex justify-between items-center gap-2 w-full mt-6 min-[450px]:mt-0
@@ -38,7 +39,7 @@ export default function ProductV2({ product }) {
         </Link>
         <div className="min-[450px]:w-full">
           <button className="w-full flex justify-between items-center gap-3
-          bg-[#A0BBF2] p-1 rounded-md font-bold hover:opacity-80 min-[450px]:justify-center"
+          bg-[#A0BBF2] px-3 py-1.5 rounded-lg font-bold transition hover:bg-[#8aaaec] active:scale-95 min-[450px]:justify-center"
           onClick={() => {
               addToCart(product);
               setIsVisible(true);

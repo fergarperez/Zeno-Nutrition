@@ -13,10 +13,10 @@ export default function ProductosHeader({productos}) {
 
   return (
     <section>
-      <section className="p-8 py-12 bg-[#8C8C87] bg-opacity-30 w-full">
+      <section className="p-8 py-12 bg-gradient-to-r from-[#A0BBF2]/50 to-[#8C8C87]/20 w-full">
         <div className="flex flex-col justify-between gap-2 min-[450px]:max-w-[900px]
         min-[450px]:mx-auto">
-          <h1 className="text-3xl font-bold">{newPath}</h1>
+          <h1 className="text-4xl font-extrabold tracking-tight">{newPath}</h1>
           <p>Mira nuestros productos</p>
           <p className="opacity-70">{`${productos.length} Productos`}</p>
         </div>
